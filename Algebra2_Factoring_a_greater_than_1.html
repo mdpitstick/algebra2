@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Algebra 2 | Slide and Divide</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #edf4fc;
+  color: #183153;
+  font-family: Arial, sans-serif;
+}
+
+.lesson {
+  max-width: 790px;
+  margin: auto;
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #00000015;
+}
+
+.brand {
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+h1 {
+  color: #1859ad;
+  font-size: 26px;
+}
+
+h2 {
+  color: #245fa9;
+}
+
+p, li {
+  line-height: 1.6;
+}
+
+.progress {
+  height: 12px;
+  border-radius: 10px;
+  background: #dbe7f7;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  background: #2563eb;
+  transition: width .3s;
+}
+
+.card {
+  background: #f1f6ff;
+  border: 1px solid #d7e5f8;
+  border-radius: 12px;
+  padding: 17px;
+  margin: 16px 0;
+}
+
+.eq {
+  text-align: center;
+  font-size: 1.35rem;
+  margin: 16px 0;
+  overflow-x: auto;
+  font-family: "Cambria Math", "STIX Two Math", serif;
+}
+
+.eq math {
+  font-size: 1.15em;
+}
+
+.tip {
+  background: #eaf3ff;
+  border-left: 5px solid #2563eb;
+  padding: 13px;
+  margin: 15px 0;
+}
+
+input {
+  display: block;
+  padding: 11px;
+  border: 1px solid #8296b1;
+  border-radius: 8px;
+  font-size: 17px;
+  width: 100%;
+  max-width: 260px;
+  margin: 7px 0 14px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 17px;
+  margin: 6px 5px 6px 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+button.secondary {
+  background: #e2eaf5;
+  color: #183153;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e5a122;
+  outline-offset: 2px;
+}
+
+.feedback {
+  background: #f1f5f9;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 14px;
+  min-height: 45px;
+  line-height: 1.6;
+}
+
+.correct {
+  background: #e4f7eb;
+  border-left: 5px solid #198754;
+}
+
+.incorrect {
+  background: #fff1e6;
+  border-left: 5px solid #d97706;
+}
+
+.small {
+  font-size: 13px;
+  color: #53657e;
+}
+
+.nav {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media(max-width: 500px) {
+  body {
+    padding: 8px;
+  }
+
+  .lesson {
+    padding: 16px;
+  }
+
+  .eq {
+    font-size: 1.1rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="lesson">
+
+  <div class="brand">
+    ALGEBRA 2 | INTERACTIVE LESSON
+  </div>
+
+  <h1>Solving Quadratics: Slide and Divide</h1>
+
+  <p>Factoring when <strong>a &gt; 1</strong></p>
+
+  <p id="progressText" class="small"></p>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <section id="content" aria-live="polite"></section>
+
+  <div class="nav">
+    <button type="button" class="secondary" id="back">
+      Back
+    </button>
+
+    <button type="button" id="next">
+      Continue
+    </button>
+  </div>
+
+  <p class="small" id="saved" role="status">
+    Progress saves automatically on this browser.
+  </p>
+
+</main>
+
+<script>
+"use strict";
+
+// ======================================
+// STORAGE AND BASIC FUNCTIONS
+// ======================================
+
+const KEY = "algebra2-slide-divide-v1";
+
+const $ = id => document.getElementById(id);
+
+const gcd = (a, b) =>
+  b ? gcd(b, a % b) : Math.abs(a);
+
+function fraction(n, d) {
+
+  if (d < 0) {
+    n = -n;
+    d = -d;
+  }
+
+  const g = gcd(Math.abs(n), d);
+
+  n = n / g;
+  d = d / g;
+
+  return d === 1
+    ? String(n)
+    : n + "/" + d;
+}
+
+function signed(n) {
+  return n < 0
+    ? " - " + Math.abs(n)
+    : " + " + n;
+}
+
+function polynomial(a, b, c) {
+
+  let result = (a === 1 ? "" : a) + "x^2";
+
+  if (b !== 0) {
+    result += signed(b) + "x";
+  }
+
+  if (c !== 0) {
+    result += signed(c);
+  }
+
+  return result;
+}
+
+function factor(k, n) {
+
+  return "(" +
+    (k === 1 ? "" : k) +
+    "x" +
+    signed(n) +
+    ")";
+}
+
+function randomInt(a, b) {
+
+  return Math.floor(
+    Math.random() * (b - a + 1)
+  ) + a;
+}
+
+// ======================================
+// MATHML EQUATION FORMATTING
+// ======================================
+
+function math(expression) {
+
+  const tokens = String(expression).match(
+    /x\^2|\d+|x|[()+\-=*/]|\s+|./g
+  ) || [];
+
+  let result =
+    '<math xmlns="http://www.w3.org/1998/Math/MathML">' +
+    "<mrow>";
+
+  tokens.forEach(token => {
+
+    if (token === "x^2") {
+
+      result +=
+        "<msup><mi>x</mi><mn>2</mn></msup>";
+
+    }
+
+    else if (token === "x") {
+
+      result += "<mi>x</mi>";
+
+    }
+
+    else if (/^\d+$/.test(token)) {
+
+      result += "<mn>" + token + "</mn>";
+
+    }
+
+    else if (/^\s+$/.test(token)) {
+
+      result += '<mspace width="0.16em"/>';
+
+    }
+
+    else if (token === "/") {
+
+      result += "<mo>/</mo>";
+
+    }
+
+    else if ("()+-=*".includes(token)) {
+
+      result += "<mo>" + token + "</mo>";
+
+    }
+
+    else {
+
+      result += "<mtext>" + token + "</mtext>";
+
+    }
+
+  });
+
+  result += "</mrow></math>";
+
+  return result;
+}
+
+function equation(expression) {
+
+  return '<div class="eq">' +
+    math(expression) +
+    "</div>";
+}
+
+// ======================================
+// LESSON AND QUESTION HELPERS
+// ======================================
+
+function lesson(title, html) {
+
+  return {
+    title: title,
+    html: html
+  };
+}
+
+function check(
+  title,
+  prompt,
+  problem,
+  answers,
+  hint,
+  explanation
+) {
+
+  return {
+    title: title,
+    prompt: prompt,
+    problem: problem,
+    answers: answers,
+    hint: hint,
+    explain: explanation
+  };
+}
+
+// ======================================
+// RANDOMIZED PRACTICE
+// ======================================
+
+function randomProblem(kind) {
+
+  let u, v, m, n, a, b, c;
+  let found = false;
+
+  for (let tries = 0; tries < 300; tries++) {
+
+    u = randomInt(2, 5);
+    v = randomInt(1, 4);
+
+    a = u * v;
+
+    if (a > 12) continue;
+
+    m = randomInt(1, 8) *
+      (randomInt(0, 1) ? 1 : -1);
+
+    n = randomInt(1, 8) *
+      (kind === 0
+        ? 1
+        : kind === 1
+          ? -1
+          : randomInt(0, 1) ? 1 : -1);
+
+    if (gcd(u, Math.abs(m)) !== 1) continue;
+    if (gcd(v, Math.abs(n)) !== 1) continue;
+
+    b = u * n + v * m;
+    c = m * n;
+
+    if (
+      Math.abs(b) > 25 ||
+      Math.abs(c) > 50 ||
+      b === 0
+    ) {
+      continue;
+    }
+
+    found = true;
+    break;
+  }
+
+  if (!found) {
+
+    u = 2;
+    v = 1;
+    m = 1;
+    n = 3;
+
+    a = 2;
+    b = 7;
+    c = 3;
+  }
+
+  const roots = [
+    fraction(-m, u),
+    fraction(-n, v)
+  ];
+
+  const slid = polynomial(1, b, a * c);
+
+  const temporaryFactors =
+    "(x" + signed(v * m) + ")" +
+    "(x" + signed(u * n) + ")";
+
+  const dividedLeft = fraction(v * m, a);
+  const dividedRight = fraction(u * n, a);
+
+  const finalFactors =
+    factor(u, m) +
+    factor(v, n) +
+    " = 0";
+
+  let problem;
+
+  if (kind === 2) {
+
+    problem =
+      polynomial(a, b, 0) +
+      " = " + (-c);
+
+  } else {
+
+    problem =
+      polynomial(a, b, c) +
+      " = 0";
+  }
+
+  const explanation =
+    "Standard form: " +
+    polynomial(a, b, c) +
+    " = 0. " +
+
+    "Slide: " +
+    slid +
+    " = 0. " +
+
+    "Factor: " +
+    temporaryFactors +
+    " = 0. " +
+
+    "Divide constants by " +
+    a +
+    ": " +
+    dividedLeft +
+    " and " +
+    dividedRight +
+    ". " +
+
+    "Reduce and move denominators: " +
+    finalFactors +
+    ". " +
+
+    "Solutions: x = " +
+    roots.join(" or x = ") +
+    ".";
+
+  const prompt =
+    kind === 2
+      ? "Move the constant to the left first. Then solve."
+      : "Solve using Slide and Divide. Enter both solutions.";
+
+  return check(
+    "Random Practice " + (kind + 1),
+
+    prompt,
+
+    problem,
+
+    roots,
+
+    "Slide: multiply " +
+      a + " times " + c +
+      ". Find two numbers whose product is " +
+      (a * c) +
+      " and whose sum is " + b + ".",
+
+    explanation
+  );
+}
+
+// ======================================
+// BUILD THE COMPLETE LESSON
+// ======================================
+
+function buildLesson() {
+
+  return [
+
+    lesson(
+      "Your Mission",
+      `
+      <p>
+        Learn to solve quadratic equations
+        when the coefficient of x squared
+        is greater than 1 using the
+        <strong>Slide and Divide</strong> method.
+      </p>
+
+      <h3>Learning Targets</h3>
+
+      <ol>
+        <li>Write the equation equal to zero.</li>
+        <li>Slide a to the constant term.</li>
+        <li>Factor as though a = 1.</li>
+        <li>Divide both binomial constants by a.</li>
+        <li>Reduce fractions and move remaining denominators in front of x.</li>
+        <li>Use the Zero Product Property to solve.</li>
+      </ol>
+
+      <div class="tip">
+        Keep paper nearby!
+        Your progress saves automatically in this browser.
+      </div>
+      `
+    ),
+
+    lesson(
+      "Step 1: Standard Form",
+      `
+      <p>
+        Before factoring, move everything
+        to one side so the equation equals zero.
+      </p>
+
+      ${equation("2x^2 + 7x = -3")}
+
+      <p>Add 3 to both sides.</p>
+
+      ${equation("2x^2 + 7x + 3 = 0")}
+
+      <p>
+        Here a = 2, b = 7, and c = 3.
+      </p>
+      `
+    ),
+
+    check(
+      "Check 1: Standard Form",
+
+      "What number should be added to both sides?",
+
+      "3x^2 + 10x = -8",
+
+      [8],
+
+      "What must you add to -8 to make the right side zero?",
+
+      "Add 8 to both sides: 3x^2 + 10x + 8 = 0."
+    ),
+
+    lesson(
+      "Step 2: Slide",
+      `
+      <p>
+        Multiply a times c and replace c
+        with that product.
+      </p>
+
+      <p>
+        Temporarily treat the coefficient
+        of x squared as 1.
+      </p>
+
+      ${equation("2x^2 + 7x + 3 = 0")}
+
+      <p>Slide: 2 times 3 = 6.</p>
+
+      ${equation("x^2 + 7x + 6 = 0")}
+
+      <div class="tip">
+        Important: The slid trinomial is a factoring
+        tool, not an equivalent equation.
+        We must divide and move back before solving.
+      </div>
+      `
+    ),
+
+    check(
+      "Check 2: Slide",
+
+      "What is the new constant after sliding?",
+
+      "3x^2 + 11x + 6 = 0",
+
+      [18],
+
+      "Multiply a times c: 3 times 6.",
+
+      "The slid trinomial is x^2 + 11x + 18."
+    ),
+
+    lesson(
+      "Step 3: Factor",
+      `
+      <p>
+        Factor the slid trinomial
+        as though a = 1.
+      </p>
+
+      ${equation("x^2 + 7x + 6 = 0")}
+
+      <p>
+        Find two numbers that multiply to 6
+        and add to 7.
+      </p>
+
+      <p><strong>6 and 1</strong></p>
+
+      ${equation("(x + 6)(x + 1) = 0")}
+
+      <div class="tip">
+        These are temporary factors.
+        Do not solve yet!
+      </div>
+      `
+    ),
+
+    check(
+      "Check 3: Find the Pair",
+
+      "Enter two numbers that multiply to 18 and add to 11.",
+
+      "x^2 + 11x + 18",
+
+      [9, 2],
+
+      "Try factor pairs of 18: 1 and 18, 2 and 9, 3 and 6.",
+
+      "9 and 2 work because 9 times 2 = 18 and 9 + 2 = 11."
+    ),
+
+    lesson(
+      "Step 4: Divide and Move",
+      `
+      <p>
+        Return to the original leading coefficient:
+        <strong>a = 2</strong>.
+      </p>
+
+      <p>
+        Divide each constant inside the
+        binomial factors by 2.
+      </p>
+
+      ${equation("(x + 6/2)(x + 1/2) = 0")}
+
+      <p>
+        Reduce 6/2 to 3.
+      </p>
+
+      <p>
+        The fraction 1/2 stays.
+        Move its denominator in front of x.
+      </p>
+
+      ${equation("(x + 3)(2x + 1) = 0")}
+
+      <div class="tip">
+        When a fraction reduces to p/q,
+        rewrite (x + p/q) as (qx + p).
+      </div>
+      `
+    ),
+
+    check(
+      "Check 4: Divide",
+
+      "Divide the constant 9 by the original a = 3. What is the reduced constant?",
+
+      "(x + 9/3)",
+
+      [3],
+
+      "Reduce 9/3.",
+
+      "9/3 = 3, so the reduced factor is (x + 3)."
+    ),
+
+    lesson(
+      "Step 5: Solve",
+      `
+      <p>
+        Apply the Zero Product Property
+        to the corrected factors.
+      </p>
+
+      ${equation("(x + 3)(2x + 1) = 0")}
+
+      <p>Set each factor equal to zero.</p>
+
+      ${equation("x + 3 = 0")}
+
+      ${equation("2x + 1 = 0")}
+
+      <p>The solutions are:</p>
+
+      ${equation("x = -3")}
+
+      ${equation("x = -1/2")}
+
+      <div class="tip">
+        Check both solutions in the original equation.
+      </div>
+      `
+    ),
+
+    check(
+      "Check 5: Solve Both Factors",
+
+      "Enter both solutions. Fractions like -1/2 are accepted.",
+
+      "(3x + 2)(x - 4) = 0",
+
+      ["-2/3", "4"],
+
+      "Set 3x + 2 = 0 and x - 4 = 0 separately.",
+
+      "The solutions are x = -2/3 and x = 4."
+    ),
+
+    lesson(
+      "Guided Example: One More Together",
+      `
+      <p>Let's solve another equation.</p>
+
+      ${equation("3x^2 + 10x + 3 = 0")}
+
+      <h3>Step 1: Slide</h3>
+
+      <p>3 times 3 = 9.</p>
+
+      ${equation("x^2 + 10x + 9 = 0")}
+
+      <h3>Step 2: Factor</h3>
+
+      ${equation("(x + 9)(x + 1) = 0")}
+
+      <h3>Step 3: Divide</h3>
+
+      ${equation("(x + 9/3)(x + 1/3) = 0")}
+
+      <h3>Step 4: Reduce and Move</h3>
+
+      ${equation("(x + 3)(3x + 1) = 0")}
+
+      <h3>Step 5: Solve</h3>
+
+      ${equation("x = -3")}
+
+      ${equation("x = -1/3")}
+      `
+    ),
+
+    randomProblem(0),
+    randomProblem(1),
+    randomProblem(2),
+    randomProblem(3),
+
+    check(
+      "Final Independent Check",
+
+      "Solve using Slide and Divide. Enter both solutions.",
+
+      "4x^2 + 11x + 6 = 0",
+
+      ["-2", "-3/4"],
+
+      "Slide: 4 times 6 = 24. Find two numbers with product 24 and sum 11.",
+
+      "Slide to x^2 + 11x + 24. " +
+      "Factor as (x + 8)(x + 3). " +
+      "Divide by 4 and reduce/move to " +
+      "(x + 2)(4x + 3) = 0. " +
+      "Solutions: x = -2 or x = -3/4."
+    ),
+
+    {
+      title: "Lesson Complete!",
+      end: true
+    }
+
+  ];
+}
+
+// ======================================
+// LESSON STATE
+// ======================================
+
+let pages = buildLesson();
+
+let index = 0;
+let completed = {};
+let attempts = {};
+let hintsUsed = {};
+let firstTryCorrect = 0;
+
+// ======================================
+// SAVE PROGRESS
+// ======================================
+
+function saveProgress() {
+
+  try {
+
+    const data = {
+      pages,
+      index,
+      completed,
+      attempts,
+      hintsUsed,
+      firstTryCorrect
+    };
+
+    localStorage.setItem(
+      KEY,
+      JSON.stringify(data)
+    );
+
+    $("saved").textContent =
+      "Progress saved on this browser.";
+
+  } catch (error) {
+
+    $("saved").textContent =
+      "Saving is unavailable. Keep this tab open.";
+
+  }
+}
+
+// ======================================
+// LOAD PROGRESS
+// ======================================
+
+function loadProgress() {
+
+  try {
+
+    const saved = localStorage.getItem(KEY);
+
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    if (
+      !data ||
+      !Array.isArray(data.pages) ||
+      data.pages.length !== pages.length ||
+      !Number.isInteger(data.index) ||
+      data.index < 0 ||
+      data.index >= pages.length
+    ) {
+      return;
+    }
+
+    pages = data.pages;
+    index = data.index;
+    completed = data.completed || {};
+    attempts = data.attempts || {};
+    hintsUsed = data.hintsUsed || {};
+    firstTryCorrect = data.firstTryCorrect || 0;
+
+  } catch (error) {
+    // Start a new lesson if saved data cannot be read.
+  }
+}
+
+// ======================================
+// PARSE NUMBER OR FRACTION
+// ======================================
+
+function parseAnswer(value) {
+
+  value = String(value).trim().replace(/\u2212/g, "-");
+
+  const pattern =
+    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?\d+)?$/;
+
+  if (!pattern.test(value)) {
+    return NaN;
+  }
+
+  const parts = value.split("/");
+
+  const numerator = Number(parts[0]);
+
+  const denominator =
+    parts.length === 2 ? Number(parts[1]) : 1;
+
+  if (denominator === 0) {
+    return NaN;
+  }
+
+  return numerator / denominator;
+}
+
+// ======================================
+// FEEDBACK
+// ======================================
+
+function setFeedback(message, correct) {
+
+  const feedback = $("feedback");
+
+  feedback.textContent = message;
+
+  feedback.className =
+    "feedback " +
+    (correct ? "correct" : "incorrect");
+}
+
+// ======================================
+// DISPLAY PAGE
+// ======================================
+
+function showPage() {
+
+  const page = pages[index];
+
+  $("progressText").textContent =
+    "Part " + (index + 1) +
+    " of " + pages.length;
+
+  $("bar").style.width =
+    (100 * (index + 1) / pages.length) + "%";
+
+  let html = "<h2>" + page.title + "</h2>";
+
+  if (page.html) {
+    html += page.html;
+  }
+
+  if (page.prompt) {
+
+    html += "<p>" + page.prompt + "</p>";
+
+    html +=
+      '<div class="card">' +
+      equation(page.problem) +
+      "</div>";
+
+    page.answers.forEach((answer, i) => {
+
+      const label =
+        page.answers.length === 1
+          ? "Your answer"
+          : "Solution " + (i + 1);
+
+      html += `
+        <label for="answer${i}">${label}</label>
+
+        <input
+          id="answer${i}"
+          type="text"
+          autocomplete="off"
+          placeholder="Enter a number or fraction"
+        >
+      `;
+    });
+
+    html += `
+      <button type="button" id="checkButton">
+        Check Answer
+      </button>
+
+      <button type="button"
+        class="secondary"
+        id="hintButton">
+        Give Me a Hint
+      </button>
+
+      <div id="feedback"
+        class="feedback"
+        aria-live="polite">
+        Enter your answer and check your work.
+      </div>
+
+      <p class="small" id="attemptCount"></p>
+    `;
+  }
+
+  if (page.end) {
+
+    const total = pages.filter(
+      question => question.prompt
+    ).length;
+
+    html += `
+      <div class="card">
+
+        <h2>Great Work!</h2>
+
+        <p>
+          You completed all ${total}
+          self-check questions.
+        </p>
+
+        <p>
+          <strong>
+            Correct on the first try without hints:
+          </strong>
+
+          ${firstTryCorrect} of ${total}
+        </p>
+
+        <h3>Remember the Steps</h3>
+
+        <ol>
+          <li>Write in standard form.</li>
+          <li>Slide.</li>
+          <li>Factor.</li>
+          <li>Divide.</li>
+          <li>Reduce and move.</li>
+          <li>Solve and check.</li>
+        </ol>
+
+      </div>
+
+      <div class="tip">
+        <strong>Next step:</strong><br>
+        Return to Canvas and complete the
+        separate exit ticket assigned by your teacher.
+      </div>
+
+      <button type="button" id="restartButton">
+        Start New Practice
+      </button>
+    `;
+  }
+
+  $("content").innerHTML = html;
+
+  $("back").disabled = index === 0;
+
+  $("next").hidden = !!page.end;
+
+  $("next").disabled =
+    !!page.prompt && !completed[index];
+
+  if (page.prompt) {
+
+    const inputs = page.answers.map(
+      (_, i) => $("answer" + i)
+    );
+
+    if (completed[index]) {
+
+      inputs.forEach((input, i) => {
+        input.value = page.answers[i];
+        input.disabled = true;
+      });
+
+      $("checkButton").disabled = true;
+      $("hintButton").disabled = true;
+
+      setFeedback(
+        "Correct! " + page.explain,
+        true
+      );
+
+      $("attemptCount").textContent =
+        "Attempts: " + (attempts[index] || 1);
+    }
+
+    $("checkButton").addEventListener(
+      "click",
+      checkAnswer
+    );
+
+    $("hintButton").addEventListener(
+      "click",
+      showHint
+    );
+
+    inputs.forEach(input => {
+
+      input.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+          checkAnswer();
+        }
+
+      });
+    });
+  }
+
+  if (page.end) {
+
+    $("restartButton").addEventListener(
+      "click",
+      restartLesson
+    );
+  }
+}
+
+// ======================================
+// CHECK ANSWERS
+// ======================================
+
+function checkAnswer() {
+
+  const page = pages[index];
+
+  if (completed[index]) return;
+
+  const inputs = page.answers.map(
+    (_, i) => $("answer" + i)
+  );
+
+  const raw = inputs.map(
+    input => input.value.trim()
+  );
+
+  if (raw.some(value => value === "")) {
+
+    setFeedback(
+      "Please fill in every answer box.",
+      false
+    );
+
+    return;
+  }
+
+  const values = raw.map(parseAnswer);
+
+  if (values.some(value =>
+    !Number.isFinite(value) ||
+    Math.abs(value) > 1000000000
+  )) {
+
+    setFeedback(
+      "Enter valid numbers or fractions such as -2/3.",
+      false
+    );
+
+    return;
+  }
+
+  attempts[index] =
+    (attempts[index] || 0) + 1;
+
+  const expected = page.answers
+    .map(value => parseAnswer(value))
+    .sort((a, b) => a - b);
+
+  const actual = [...values]
+    .sort((a, b) => a - b);
+
+  const correct = actual.every(
+    (value, i) =>
+      Math.abs(value - expected[i]) < 0.000000001
+  );
+
+  if (correct) {
+
+    completed[index] = true;
+
+    if (
+      attempts[index] === 1 &&
+      !hintsUsed[index]
+    ) {
+      firstTryCorrect++;
+    }
+
+    setFeedback(
+      "Correct! " + page.explain,
+      true
+    );
+
+    inputs.forEach(input => {
+      input.disabled = true;
+    });
+
+    $("checkButton").disabled = true;
+    $("hintButton").disabled = true;
+    $("next").disabled = false;
+
+  } else {
+
+    const message =
+      attempts[index] === 1
+        ? "Not quite. Check your signs and try again."
+        : "Not quite. Hint: " + page.hint;
+
+    setFeedback(message, false);
+  }
+
+  $("attemptCount").textContent =
+    "Attempts: " + attempts[index];
+
+  saveProgress();
+}
+
+// ======================================
+// HINTS
+// ======================================
+
+function showHint() {
+
+  const page = pages[index];
+
+  hintsUsed[index] = true;
+
+  setFeedback(
+    "Hint: " + page.hint,
+    false
+  );
+
+  saveProgress();
+}
+
+// ======================================
+// NAVIGATION
+// ======================================
+
+function nextPage() {
+
+  const page = pages[index];
+
+  if (
+    page.prompt &&
+    !completed[index]
+  ) {
+    return;
+  }
+
+  if (index < pages.length - 1) {
+
+    index++;
+
+    saveProgress();
+    showPage();
+
+    window.scrollTo(0, 0);
+  }
+}
+
+function previousPage() {
+
+  if (index > 0) {
+
+    index--;
+
+    saveProgress();
+    showPage();
+
+    window.scrollTo(0, 0);
+  }
+}
+
+// ======================================
+// START NEW PRACTICE
+// ======================================
+
+function restartLesson() {
+
+  pages = buildLesson();
+
+  index = 0;
+  completed = {};
+  attempts = {};
+  hintsUsed = {};
+  firstTryCorrect = 0;
+
+  saveProgress();
+  showPage();
+}
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+$("back").addEventListener(
+  "click",
+  previousPage
+);
+
+$("next").addEventListener(
+  "click",
+  nextPage
+);
+
+loadProgress();
+
+showPage();
+saveProgress();
+
+</script>
+
+</body>
+</html>
