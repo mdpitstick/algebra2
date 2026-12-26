@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra 2 4.8 - The Quadratic Formula</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#edf4fc;color:#183153}.lesson{max-width:800px;margin:auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #00000015}
+.header{color:#2563eb;font-weight:bold;font-size:14px;letter-spacing:.04em}h1{color:#1859ad;font-size:26px;margin:12px 0}h2{color:#245fa9;font-size:22px}h3{font-size:17px;color:#183153}p,li{line-height:1.55}
+.progress{background:#dbe7f7;height:12px;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress-bar{background:#2563eb;height:100%;width:0;transition:width .3s}
+.card{background:#f1f6ff;border:1px solid #d7e5f8;padding:18px;border-radius:12px;margin:18px 0}.tip{background:#eaf3ff;border-left:5px solid #2563eb;padding:14px;margin:18px 0;line-height:1.55}
+.equation{display:block;text-align:center;font:24px "Cambria Math","STIX Two Math","Latin Modern Math",serif;line-height:1.5;margin:13px 0;overflow-x:auto;padding:4px 1px}.equation+.equation{margin-top:6px}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.05em}.equation math{font-size:1em}
+input[type=text]{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;width:100%;max-width:220px;margin:5px 0 13px}label{display:block;font-weight:bold}.response{margin:5px 0}
+button{background:#2563eb;color:white;border:none;border-radius:8px;padding:12px 18px;margin:6px 5px 6px 0;cursor:pointer;font-size:15px;font-weight:bold}button.secondary{background:#e2eaf5;color:#183153}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #e5a122;outline-offset:3px}
+.feedback{background:#f1f5f9;padding:14px;border-radius:8px;margin-top:15px;min-height:48px;line-height:1.55}.correct{background:#e4f7eb;border-left:5px solid #198754}.incorrect{background:#fff1e6;border-left:5px solid #d97706}
+.navigation{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px;color:#53657e}
+.choices{border:0;padding:0;margin:0}.choices legend{font-weight:bold;margin:0 0 7px}.choices label{display:flex;align-items:center;gap:10px;font-weight:normal;padding:12px;border:1px solid #d7e5f8;border-radius:8px;margin:6px 0;cursor:pointer;min-height:49px}.choices input{flex:none;accent-color:#2563eb}.choices label:has(input:checked){background:#eaf3ff;border-color:#2563eb}.choices math{font-size:1.16em}.choices .option{min-width:0;overflow-x:auto;padding:2px 0}
+.reference{border:1px solid #d7e5f8;border-radius:10px;background:#f8fbff;margin:16px 0;padding:10px 14px}.reference summary{cursor:pointer;color:#1859ad;font-weight:bold}.reference p{margin-bottom:0}.coefficients{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;font-size:20px}.workstep{display:grid;grid-template-columns:132px 1fr;gap:8px;align-items:center;border-bottom:1px solid #d7e5f8;padding:5px 0}.workstep:last-child{border-bottom:0}.workstep .stepname{font-size:14px;font-weight:bold;color:#53657e}.workstep .equation{margin:5px 0}
+.solution{background:#e4f7eb;border-radius:9px;padding:5px 12px;margin:12px 0}
+@media(max-width:500px){body{padding:8px}.lesson{padding:16px}h1{font-size:24px}.card{padding:12px}.equation{font-size:21px}.workstep{grid-template-columns:1fr;gap:0}.workstep .stepname{margin-top:8px}.workstep .equation{margin:3px 0}.choices math{font-size:1.04em}}
+</style>
+</head>
+<body>
+<main class="lesson">
+<div class="header">ALGEBRA 2 4.8 | INTERACTIVE LESSON</div>
+<h1>Solving Quadratics by the Quadratic Formula</h1>
+<p><strong>One small step at a time.</strong></p>
+<div id="progressText"></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+<div id="lessonContent"></div>
+<div class="navigation"><button id="backButton" class="secondary">Back</button><button id="nextButton">Continue</button></div>
+<p class="small" id="saveMessage">Progress saves automatically in this browser.</p>
+</main>
+<script>
+"use strict";
+const KEY="Algebra2_4_8_QuadraticFormula_v1";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const tip=s=>'<div class="tip">'+s+'</div>',box=s=>'<div class="card">'+s+'</div>';
+// Native MathML keeps fractions, exponents and radicals correctly typeset without external libraries.
+const row=(...s)=>'<mrow>'+s.join("")+'</mrow>';
+const mn=v=>Number(v)<0?row(mo("−"),'<mn>'+Math.abs(Number(v))+'</mn>'):'<mn>'+esc(v)+'</mn>';
+const mi=s=>'<mi>'+esc(s)+'</mi>',mo=s=>'<mo>'+esc(s)+'</mo>';
+const f=(n,d)=>'<mfrac>'+n+d+'</mfrac>',root=x=>'<msqrt>'+x+'</msqrt>',sq=x=>'<msup>'+x+mn(2)+'</msup>';
+const par=s=>row(mo("("),s,mo(")"));
+const math=(s,display=false)=>'<math xmlns="http://www.w3.org/1998/Math/MathML"'+(display?' display="block"':'')+'>'+s+'</math>';
+const eq=s=>'<div class="equation">'+math(s,true)+'</div>';
+const X=mi("x"),I=mi("i"),A=mi("a"),B=mi("b"),C=mi("c"),PM=mo("±"),E=mo("="),plus=mo("+"),minus=mo("−");
+function poly(a,b,c){let h="";for(const [v,t] of [[a,sq(X)],[b,X],[c,""]]){if(v===0)continue;let mag=Math.abs(v);if(v<0)h+=minus;else if(h)h+=plus;h+=(mag===1&&t?"":mn(mag))+t}return row(h||mn(0))}
+function equation(a,b,c,rhs=mn(0)){return row(poly(a,b,c),E,rhs)}
+const formula=row(X,E,f(row(minus,B,PM,root(row(sq(B),minus,mn(4),A,C))),row(mn(2),A)));
+function substituted(a,b,c){return row(X,E,f(row(minus,par(mn(b)),PM,root(row(sq(par(mn(b))),minus,mn(4),par(mn(a)),par(mn(c))))),row(mn(2),par(mn(a)))))}
+function simplified(n,r,d){return row(X,E,f(row(mn(n),PM,root(mn(r))),mn(d)))}
+function pmFrac(n,term,d){return row(X,E,f(row(mn(n),PM,term),mn(d)))}
+const rhsFrac=(n,d)=>f(mn(n),mn(d));
+const rootPair=(a,b)=>row(X,E,mo("{"),a,mo(","),b,mo("}"));
+const result=s=>'<div class="solution">'+eq(s)+'</div>';
+const ref=()=>'<details class="reference"><summary>Formula reference</summary>'+eq(formula)+'<p class="small">Standard form first: '+math(row(A,sq(X),plus,B,X,plus,C,E,mn(0)))+' (a ≠ 0).</p></details>';
+const lesson=(title,content)=>({title,content});
+const mc=(title,prompt,body,options,answer,hint,why)=>({title,prompt,body,options,answers:[answer],hint,why});
+const num=(title,prompt,body,fields,answers,hint,why,unordered=false)=>({title,prompt,body,fields,answers,hint,why,unordered});
+const step=(title,m)=>'<div class="workstep"><div class="stepname">'+title+'</div>'+eq(m)+'</div>';
+const coefficients=(a,b,c)=>'<div class="coefficients">'+math(row(A,E,mn(a)))+math(row(B,E,mn(b)))+math(row(C,E,mn(c)))+'</div>';
+let state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:Math.floor(Math.random()*1000000)};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isInteger(saved.page)&&Number.isInteger(saved.seed)&&saved.done&&saved.attempts&&saved.hints&&saved.drafts)state=saved}catch(e){}
+function build(seed){
+ const options=[{a:2,b:-5,c:3,roots:[1,1.5],texts:["1","3/2"]},{a:3,b:-7,c:2,roots:[1/3,2],texts:["1/3","2"]},{a:2,b:-7,c:6,roots:[1.5,2],texts:["3/2","2"]},{a:3,b:-10,c:8,roots:[4/3,2],texts:["4/3","2"]}];
+ const p=options[seed%options.length],D=p.b*p.b-4*p.a*p.c;
+ return [
+ lesson("Your Mission",'<p>Welcome back! Today we will solve quadratic equations using a formula that works even when factoring is difficult.</p>'+box(eq(formula)+'<ol><li>Write the equation in standard form.</li><li>Identify a, b and c; substitute them into the formula.</li><li>Simplify, then use both the plus and minus signs.</li></ol>')+tip("Work on one small piece at a time. Save your full equation-solving practice for the last question.")),
+ lesson("Step 1: Standard Form",'<p>Get zero on one side before choosing a, b and c.</p>'+box(eq(row(poly(-3,4,0),E,poly(0,7,-6)))+eq(equation(-3,-3,6))+coefficients(-3,-3,6))+'<p>If a term is missing, its coefficient is 0. For example, in '+math(equation(4,0,-12))+' the coefficient b is 0.</p>'+tip("Keep the sign attached to each coefficient.")),
+ mc("Quick Check 1: Standard Form","Subtract the right side from the left. Which equation is in standard form?",eq(row(poly(-2,0,5),E,poly(0,3,1))),[math(equation(-2,3,4)),math(equation(-2,-3,4)),math(equation(-2,-3,6)),math(equation(2,-3,4))],1,"Subtract 3x and subtract 1 from both sides.","−2x² − 3x + 4 = 0. So a = −2, b = −3, and c = 4."),
+ num("Quick Check 2: Missing Terms","Enter just the two missing coefficients.",eq(equation(7,-14,0))+eq(equation(4,0,-12)),["c in the first equation","b in the second equation"],[0,0],"The first equation has no constant term. The second has no x term.","Both missing coefficients are 0."),
+ lesson("Step 2: Substitute and Simplify",'<p>Let us solve one entire equation together.</p>'+box(eq(equation(2,1,-6))+coefficients(2,1,-6)+step("Substitute",substituted(2,1,-6))+step("Simplify under the root",simplified(-1,49,4))+step("Take the square root",pmFrac(-1,mn(7),4))+step("Use + and −",row(X,E,f(row(mn(-1),plus,mn(7)),mn(4)),mo(","),f(row(mn(-1),minus,mn(7)),mn(4)))))+result(rootPair(rhsFrac(3,2),mn(-2)))+tip("The fraction bar divides the entire numerator by 2a.")),
+ mc("Quick Check 3: Substitute","Which substitution is correct? You do not need to simplify it.",eq(equation(-2,3,5))+coefficients(-2,3,5),[
+ math(substituted(-2,-3,5)),
+ math(row(X,E,f(row(minus,par(mn(3)),PM,root(row(sq(par(mn(3))),minus,mn(4),par(mn(-2)),par(mn(5))))),row(mn(2),par(mn(2)))))),
+ math(substituted(-2,3,5)),
+ math(substituted(-2,3,-5))
+ ],2,"Use −b in front, b² inside the square root, and 2a in the denominator.","The correct substitution uses a = −2, b = 3 and c = 5. The denominator is 2(−2)."),
+ num("Quick Check 4: Inside the Square Root","Find only the number under the square root. Stop there!",eq(equation(3,-2,-5))+eq(row(sq(par(mn(-2))),minus,mn(4),par(mn(3)),par(mn(-5)),E,mo("?"))),["Number under the square root"],[64],"First square −2 to get 4. Then subtract 4(3)(−5).","4 − (−60) = 64. You would take √64 = 8 next."),
+ num("Quick Check 5: Finish the Last Step","The square root has already been simplified. Find both solutions.",eq(pmFrac(3,mn(9),6)),["Solution 1","Solution 2"],[2,-1],"Use (3 + 9) ÷ 6 and (3 − 9) ÷ 6.","The two solutions are 12/6 = 2 and −6/6 = −1.",true),
+ mc("Quick Check 6: One Repeated Solution","When the number under the square root is 0, the plus and minus give the same answer. What is the one distinct solution?",eq(equation(-1,6,-9))+eq(simplified(-6,0,-2)),[math(row(X,E,mn(-3))),math(row(X,E,mn(0))),math(row(X,E,mn(6))),math(row(X,E,mn(3)))],3,"√0 = 0. Simplify −6 ÷ −2.","x = 3. The plus and minus produce the same solution, so list it only once."),
+ lesson("Step 3: When a Square Root Is Not a Whole Number",'<p>When the square root is not a perfect square, simplify the radical. Keep the answer exact.</p>'+box(eq(equation(1,-6,2))+step("Substitute and simplify",simplified(6,28,2))+step("Simplify the radical",pmFrac(6,row(mn(2),root(mn(7))),2))+step("Divide each term",row(X,E,mn(3),PM,root(mn(7)))))+tip('√28 = 2√7 because 28 = 4 × 7. Divide both terms of the numerator by 2.')),
+ mc("Quick Check 7: Simplify a Radical","Choose the simplified exact answer. The substitution has already been done for you.",eq(equation(3,-6,-3))+eq(simplified(6,72,6)),[
+ math(row(X,E,mn(1),PM,root(mn(2)))),
+ math(row(X,E,mn(1),PM,root(mn(12)))),
+ math(pmFrac(1,root(mn(2)),6)),
+ math(row(X,E,mn(6),PM,root(mn(2))))
+ ],0,"√72 = 6√2. Divide both the 6 and 6√2 by 6.","x = 1 ± √2. The square root simplifies to 6√2, and each term in the numerator is divided by 6."),
+ mc("Quick Check 8: A Missing x Term","The substitution for this equation is shown. Choose the simplified exact answer.",eq(equation(-4,0,3))+eq(simplified(0,48,-8)),[
+ math(row(X,E,PM,root(mn(3)))),
+ math(row(X,E,PM,f(root(mn(3)),mn(2)))),
+ math(row(X,E,PM,f(root(mn(6)),mn(4)))),
+ math(row(X,E,PM,f(root(mn(3)),mn(8))))
+ ],1,"√48 = 4√3. Divide by −8; ± already accounts for both signs.","x = ±√3/2. The negative denominator switches the signs, but the two solutions are unchanged."),
+ lesson("Step 4: When the Square Root Is Negative",'<p>Remember that '+math(row(I,E,root(mn(-1))))+'. Rewrite a negative square root using i.</p>'+box(eq(equation(1,4,13))+step("Substitute and simplify",simplified(-4,-36,2))+step("Use i",pmFrac(-4,row(mn(6),I),2))+step("Divide each term",row(X,E,mn(-2),PM,mn(3),I)))+tip('√(−36) = 6i. A negative number under the square root gives complex solutions; do not drop the negative sign.')),
+ mc("Quick Check 9: Complex Solutions","Choose the simplified exact answer.",eq(equation(2,-6,7))+eq(simplified(6,-20,4)),[
+ math(pmFrac(3,row(I,root(mn(5))),2)),
+ math(pmFrac(3,root(mn(5)),2)),
+ math(row(X,E,mn(3),PM,I,root(mn(5)))),
+ math(pmFrac(6,row(I,root(mn(5))),4))
+ ],0,"√(−20) = 2i√5. Reduce the numerator and denominator by 2.","x = (3 ± i√5)/2. Divide each term by 2 and keep i."),
+ num("Exit Ticket Practice: Put It All Together","Solve the equation using the quadratic formula. Enter the two exact solutions in either order (fractions or terminating decimals are fine).",eq(row(poly(p.a,0,p.c),E,poly(0,-p.b,0)))+ref(),["Solution 1","Solution 2"],p.roots,"First move the x term to the left: "+p.a+"x² − "+Math.abs(p.b)+"x + "+p.c+" = 0. The number under the square root is "+D+".","The substitution simplifies to ("+(-p.b)+" ± "+Math.sqrt(D)+")/"+(2*p.a)+". The exact solutions are "+p.texts.join(" and ")+".",true),
+ {title:"Lesson Complete!",complete:true}
+ ];
+}
+let pages=build(state.seed);
+if(state.page<0||state.page>=pages.length)state.page=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveMessage").textContent="Progress saved automatically in this browser."}catch(e){$("saveMessage").textContent="Progress could not be saved in this browser."}}
+function storeDraft(){const p=pages[state.page];if(!p.answers||state.done[state.page])return;state.drafts[state.page]=p.options?[document.querySelector('input[name="answer"]:checked')?.value??""]:p.fields.map((_,i)=>$("answer"+i)?.value??"");save()}
+function numberValue(raw){
+ const s=raw.trim().replace(/−/g,"-").replace(/\s+/g,"");
+ const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+ if(re.test(s))return Number(s);
+ const parts=s.split("/");
+ if(parts.length===2&&parts.every(x=>re.test(x))&&Number(parts[1])!==0)return Number(parts[0])/Number(parts[1]);
+ return NaN;
+}
+function formatNumber(v){if(Number.isInteger(v))return String(v);for(let d=2;d<=60;d++){let n=Math.round(v*d);if(Math.abs(v-n/d)<1e-10)return n+"/"+d}return String(v)}
+function show(){
+ const p=pages[state.page],total=pages.filter(q=>q.answers).length,complete=pages.filter((q,i)=>q.answers&&state.done[i]).length,percent=Math.round((state.page+1)/pages.length*100);
+ $("progressText").textContent="Part "+(state.page+1)+" of "+pages.length+"  •  "+complete+" of "+total+" self-checks complete";
+ $("progressBar").style.width=percent+"%";document.querySelector(".progress").setAttribute("aria-valuenow",percent);
+ let h='<h2 id="pageTitle" tabindex="-1">'+p.title+'</h2>';
+ if(p.content)h+=p.content;
+ if(p.answers){
+ const done=!!state.done[state.page],draft=state.drafts[state.page]||[];
+ h+='<p>'+p.prompt+'</p>'+box(p.body)+(p.body.includes('class="reference"')?"":ref())+'<form id="answerForm">';
+ if(p.options){h+='<fieldset class="choices"><legend>Your answer</legend>'+p.options.map((v,i)=>'<label><input type="radio" name="answer" value="'+i+'" '+((done?i===p.answers[0]:String(i)===draft[0])?"checked ":"")+(done?"disabled":"")+'><span class="option">'+v+'</span></label>').join("")+'</fieldset>'}
+ else h+=p.fields.map((f,i)=>'<div class="response"><label for="answer'+i+'">'+f+'</label><input type="text" autocomplete="off" id="answer'+i+'" placeholder="'+(p.unordered?"Number or fraction":"Enter a number")+'" '+(done?"disabled":"")+'></div>').join("");
+ h+='<button type="submit" '+(done?"disabled":"")+'>Check Answer</button><button type="button" class="secondary" id="hintButton" '+(done?"disabled":"")+'>Give Me a Hint</button></form><div class="feedback '+(done?"correct":"")+'" id="feedback" role="status">'+(done?"Correct! "+esc(p.why):"Enter your answer and check your work.")+'</div>';
+ }
+ if(p.complete){
+ const first=pages.filter((q,i)=>q.answers&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;
+ h+=box('<h3>Great Work!</h3><p>You completed <strong>'+complete+' of '+total+'</strong> self-checks.</p><p>Correct on the first try without hints: <strong>'+first+' of '+total+'</strong>.</p><h3>Remember the three steps</h3><ol><li>Get zero on one side.</li><li>Substitute a, b and c.</li><li>Simplify the radical and the entire fraction; use both signs.</li></ol>'+eq(formula))+tip('Return to Canvas for your teacher’s next assignment.')+'<button id="restartButton">Start New Practice</button>';
+ }
+ $("lessonContent").innerHTML=h;
+ if(p.answers){const draft=state.drafts[state.page]||[];
+ if(p.fields)p.fields.forEach((_,i)=>$("answer"+i).value=state.done[state.page]?formatNumber(p.answers[i]):(draft[i]??""));
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();check()});$("answerForm").addEventListener("input",storeDraft);$("hintButton").addEventListener("click",()=>{state.hints[state.page]=true;feedback(p.hint);save()})}
+ if(p.complete)$("restartButton").addEventListener("click",restart);
+ $("backButton").disabled=state.page===0;$("nextButton").disabled=!!p.answers&&!state.done[state.page];$("nextButton").style.display=p.complete?"none":"inline-block";save();
+}
+function feedback(msg,cls=""){$("feedback").className="feedback "+cls;$("feedback").textContent=msg}
+function check(){
+ const p=pages[state.page];if(state.done[state.page])return;
+ const raw=p.options?[document.querySelector('input[name="answer"]:checked')?.value??""]:p.fields.map((_,i)=>$("answer"+i).value.trim());
+ if(raw.some(v=>v==="")){feedback("Please answer every part before checking.");return}
+ const vals=raw.map(numberValue);
+ if(vals.some(v=>!Number.isFinite(v))){feedback("Please enter a number or a fraction, such as 3/2.");return}
+ state.attempts[state.page]=(state.attempts[state.page]||0)+1;
+ const got=p.unordered?[...vals].sort((a,b)=>a-b):vals,expected=p.unordered?[...p.answers].sort((a,b)=>a-b):p.answers;
+ const matched=got.map((v,i)=>Math.abs(v-expected[i])<1e-8);
+ if(matched.every(Boolean)){state.done[state.page]=true;show();$("feedback").setAttribute("tabindex","-1");$("feedback").focus()}
+ else{let msg="Not quite. Review the current step and try again.";
+ if(p.unordered)msg="Not quite. Make sure you use both the plus and minus signs and divide the entire numerator.";
+ feedback(msg,"incorrect");storeDraft()}save()
+}
+function move(d){const p=pages[state.page];if(d>0&&p.answers&&!state.done[state.page])return;const next=state.page+d;if(next<0||next>=pages.length)return;state.page=next;show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function restart(){if(!confirm("Start over? Your saved progress for this lesson will be cleared."))return;state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:state.seed+1};pages=build(state.seed);show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+$("backButton").addEventListener("click",()=>move(-1));$("nextButton").addEventListener("click",()=>move(1));show();
+</script>
+</body>
+</html>
