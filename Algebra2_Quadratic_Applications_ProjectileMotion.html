@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra 2 4.11 - Projectile Motion and Quadratic Regression</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#edf4fc;color:#183153}.lesson{max-width:800px;margin:auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #00000015}
+.header{color:#2563eb;font-weight:bold;font-size:14px;letter-spacing:.04em}h1{color:#1859ad;font-size:26px;margin:12px 0}h2{color:#245fa9;font-size:22px}h3{font-size:17px;color:#183153}p,li{line-height:1.55}
+.progress{background:#dbe7f7;height:12px;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress-bar{background:#2563eb;height:100%;width:0;transition:width .3s}
+.card{background:#f1f6ff;border:1px solid #d7e5f8;padding:18px;border-radius:12px;margin:18px 0}.tip{background:#eaf3ff;border-left:5px solid #2563eb;padding:14px;margin:18px 0;line-height:1.55}
+.equation{display:block;text-align:center;font:24px "Cambria Math","STIX Two Math","Latin Modern Math",serif;line-height:1.5;margin:13px 0;overflow-x:auto;padding:4px 1px}.equation+.equation{margin-top:6px}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.05em}.equation math{font-size:1em}
+input[type=text],select{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;width:100%;max-width:380px;margin:5px 0 13px;color:#183153;background:white}input[type=text]{max-width:220px}label{display:block;font-weight:bold}.response{margin:5px 0}
+button{background:#2563eb;color:white;border:none;border-radius:8px;padding:12px 18px;margin:6px 5px 6px 0;cursor:pointer;font-size:15px;font-weight:bold}button.secondary{background:#e2eaf5;color:#183153}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5a122;outline-offset:3px}
+.feedback{background:#f1f5f9;padding:14px;border-radius:8px;margin-top:15px;min-height:48px;line-height:1.55}.correct{background:#e4f7eb;border-left:5px solid #198754}.incorrect{background:#fff1e6;border-left:5px solid #d97706}
+.navigation{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px;color:#53657e}
+.choices{border:0;padding:0;margin:0}.choices legend{font-weight:bold;margin:0 0 7px}.choices label{display:flex;align-items:center;gap:10px;font-weight:normal;padding:12px;border:1px solid #d7e5f8;border-radius:8px;margin:6px 0;cursor:pointer;min-height:49px}.choices input{flex:none;accent-color:#2563eb}.choices label:has(input:checked){background:#eaf3ff;border-color:#2563eb}.choices math{font-size:1.16em}.choices .option{min-width:0;overflow-x:auto;padding:2px 0}
+.reference{border:1px solid #d7e5f8;border-radius:10px;background:#f8fbff;margin:16px 0;padding:10px 14px}.reference summary{cursor:pointer;color:#1859ad;font-weight:bold}.reference p{margin-bottom:0}.coefficients{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid #d7e5f8;vertical-align:top}th{background:#eaf3ff;color:#1859ad}td:first-child{font-weight:bold}.tablewrap{overflow-x:auto;border:1px solid #d7e5f8;border-radius:8px}.formula-focus{color:#1859ad;font-weight:bold}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match-card{padding:9px;background:white;border:1px solid #d7e5f8;border-radius:10px}.match-card strong{color:#1859ad}.match-card .equation{font-size:20px;margin:5px 0}.match-card .small{margin:0;text-align:center}.figure{background:#fff;border-radius:10px;padding:12px}.figure svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}
+@media(max-width:500px){body{padding:8px}.lesson{padding:16px}h1{font-size:24px}.card{padding:12px}.equation{font-size:21px}.choices math{font-size:1.04em}.match-grid{grid-template-columns:1fr}th,td{padding:8px 6px}}
+.figure .note{font-size:12px;color:#53657e;text-align:center;margin:4px 0 0}.figure svg{max-width:410px}.mini-step{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:8px;border-bottom:1px solid #d7e5f8}.mini-step:last-child{border-bottom:0}.mini-step span{font-weight:bold;font-size:13px;color:#53657e}.mini-step .equation{margin:5px 0}.answer-note{background:#e4f7eb;border-radius:9px;padding:10px 14px;margin:12px 0}.answer-note p{margin:4px 0}.variables{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 25px;margin:10px 0}.variables div{font-size:16px}@media(max-width:500px){.mini-step{grid-template-columns:1fr;gap:0}.mini-step span{margin-top:7px}}.dataset th,.dataset td{text-align:center;white-space:nowrap}.dataset td:first-child{font-weight:bold;color:#1859ad}.dataset{table-layout:auto}.model-result{padding:10px;border-radius:8px;background:#e4f7eb;margin-top:8px}.model-result:empty{display:none}.key{font-size:13px;display:inline-block;padding:3px 6px;background:#e2eaf5;border:1px solid #b8c7da;border-radius:5px;font-weight:bold}.figure svg{max-width:470px}.figure .note{line-height:1.4}</style>
+</head>
+<body>
+<main class="lesson">
+<div class="header">ALGEBRA 2 4.11 | INTERACTIVE LESSON</div>
+<h1>Projectile Motion and Quadratic Regression</h1>
+<p><strong>Interpret quadratic models and use them to make predictions.</strong></p>
+<div id="progressText"></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+<div id="lessonContent"></div>
+<div class="navigation"><button id="backButton" class="secondary">Back</button><button id="nextButton">Continue</button></div>
+<p class="small" id="saveMessage">Progress saves automatically in this browser.</p>
+</main>
+<script>
+"use strict";
+const KEY="Algebra2_4_11_ProjectileRegression_v1";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const box=s=>'<div class="card">'+s+'</div>',tip=s=>'<div class="tip">'+s+'</div>';
+const row=(...s)=>'<mrow>'+s.join("")+'</mrow>',mo=s=>'<mo>'+esc(s)+'</mo>',mi=s=>'<mi>'+esc(s)+'</mi>',mn=v=>Number(v)<0?row(mo("−"),'<mn>'+Math.abs(Number(v))+'</mn>'):'<mn>'+esc(v)+'</mn>';
+const f=(n,d)=>'<mfrac>'+n+d+'</mfrac>',root=x=>'<msqrt>'+x+'</msqrt>',sq=x=>'<msup>'+x+mn(2)+'</msup>',par=s=>row(mo("("),s,mo(")"));
+const math=(s,display=false)=>'<math xmlns="http://www.w3.org/1998/Math/MathML"'+(display?' display="block"':'')+'>'+s+'</math>';
+const eq=s=>'<div class="equation">'+math(s,true)+'</div>';
+const T=mi("t"),X=mi("x"),A=mi("a"),B=mi("b"),C=mi("c"),E=mo("="),plus=mo("+"),minus=mo("−"),PM=mo("±");
+const round=(v,d=2)=>{const n=Number(v.toFixed(d));return Object.is(n,-0)?0:n};
+function poly(a,b,c,variable=T){let h="";for(const [v,t] of [[a,sq(variable)],[b,variable],[c,""]]){if(v===0)continue;let mag=Math.abs(v);if(v<0)h+=minus;else if(h)h+=plus;h+=(mag===1&&t?"":mn(mag))+t}return row(h||mn(0))}
+const model=(a,b,c,name="h",variable=T)=>row(mi(name),par(variable),E,poly(a,b,c,variable));
+const h=(b,c)=>model(-16,b,c);
+const ht=(b,c,t)=>-16*t*t+b*t+c;
+const vertex=(b,c)=>{let t=b/32;return [t,ht(b,c,t)]};
+const ground=(b,c)=>(b+Math.sqrt(b*b+64*c))/32;
+const landingEq=(b,c)=>row(mn(0),E,poly(-16,b,c));
+const qf=(b,c)=>row(T,E,f(row(mn(-b),PM,root(mn(b*b+64*c))),mn(-32)));
+const numField=label=>({label,type:"number"});
+const lesson=(title,content)=>({title,content});
+const mc=(title,prompt,body,options,answer,hint,why)=>({title,prompt,body,options,answers:[answer],hint,why});
+const num=(title,prompt,body,labels,answers,hint,why,unordered=false)=>({title,prompt,body,fields:labels.map(numField),answers,hint,why,unordered});
+const withReg=(p,d)=>({...p,regression:d});
+const step=(label,m)=>'<div class="mini-step"><span>'+label+'</span>'+eq(m)+'</div>';
+const answer=s=>'<div class="answer-note"><p><strong>Answer:</strong> '+s+'</p></div>';
+function dataTable(d){return '<div class="tablewrap"><table class="dataset"><tbody><tr><th scope="row">'+esc(d.xLabel)+'</th>'+d.x.map(x=>'<td>'+x+'</td>').join("")+'</tr><tr><th scope="row">'+esc(d.yLabel)+'</th>'+d.y.map(y=>'<td>'+y+'</td>').join("")+'</tr></tbody></table></div>'}
+function sample(b,c,times,xLabel="Time (s)",yLabel="Height (ft)"){return{x:times,y:times.map(t=>round(ht(b,c,t),4)),xLabel,yLabel,name:"h",variable:"t",digits:3}}
+const fitValue=(c,x)=>c[0]*x*x+c[1]*x+c[2];
+// Solve the centered normal equations using Gaussian elimination. Return a,b,c in original x units.
+function regress(xs,ys){
+ const mean=xs.reduce((a,b)=>a+b,0)/xs.length,scale=Math.max(...xs.map(x=>Math.abs(x-mean)))||1;
+ const M=Array.from({length:3},()=>[0,0,0,0]);
+ xs.forEach((x,i)=>{let u=(x-mean)/scale,v=[u*u,u,1];for(let r=0;r<3;r++){for(let c=0;c<3;c++)M[r][c]+=v[r]*v[c];M[r][3]+=v[r]*ys[i]}});
+ for(let k=0;k<3;k++){let pivot=k;for(let r=k+1;r<3;r++)if(Math.abs(M[r][k])>Math.abs(M[pivot][k]))pivot=r;[M[k],M[pivot]]=[M[pivot],M[k]];let div=M[k][k];if(Math.abs(div)<1e-10)throw Error("Not enough distinct x values");for(let c=k;c<4;c++)M[k][c]/=div;for(let r=0;r<3;r++){if(r===k)continue;let z=M[r][k];for(let c=k;c<4;c++)M[r][c]-=z*M[k][c]}}
+ const [p,q,r]=M.map(v=>v[3]),a=p/(scale*scale),b=q/scale-2*a*mean,c=r-q*mean/scale+a*mean*mean;return[a,b,c]
+}
+function displayedCoeffs(d){return regress(d.x,d.y).map(v=>round(v,d.digits??3))}
+function fitModel(d){const [a,b,c]=displayedCoeffs(d);return model(a,b,c,d.name||"y",mi(d.variable||"x"))}
+let graphCount=0;
+function graph({xs,ys,curve,xLabel="t (s)",yLabel="h (ft)",xMin=0,xMax=null,yMin=null,yMax=null,markers=[]}){
+ const L=66,R=454,U=28,Btm=278,W=R-L,H=Btm-U;
+ if(xMax===null)xMax=Math.max(...xs);if(yMin===null)yMin=Math.min(0,...ys);if(yMax===null)yMax=Math.max(...ys)*1.13;
+ if(yMax===yMin)yMax=yMin+1;if(xMax===xMin)xMax=xMin+1;
+ const dx=x=>L+(x-xMin)/(xMax-xMin)*W,dy=y=>Btm-(y-yMin)/(yMax-yMin)*H;
+ const text=(x,y,s,anchor="middle",size=12,color="#183153")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="'+size+'" fill="'+color+'">'+esc(s)+'</text>';
+ const line=(x,y,X,Y,color="#dbe7f7",w=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ let s='<rect width="480" height="320" fill="white"/>';
+ const nice=(lo,hi)=>{let target=(hi-lo)/5,p=Math.pow(10,Math.floor(Math.log10(target))),r=target/p,step=([1,2,2.5,5,10].find(x=>x>=r)||10)*p,out=[];for(let v=Math.ceil((lo-1e-9)/step)*step;v<=hi+1e-9;v+=step)out.push(round(v,7));return out};
+ for(let v of nice(xMin,xMax)){let px=dx(v);s+=line(px,U,px,Btm)+text(px,Btm+15,round(v,2))}
+ for(let v of nice(yMin,yMax)){let py=dy(v);s+=line(L,py,R,py)+text(L-8,py,round(v,1),"end")}
+ s+=line(L,Btm,R,Btm,"#183153",1.7)+line(L,U,L,Btm,"#183153",1.7)+text((L+R)/2,306,xLabel,"middle",14)+text(L,12,yLabel,"start",14);
+ if(yMin<0&&yMax>0)s+=line(L,dy(0),R,dy(0),"#94a3b8",1.5);
+ if(curve){let path="",clipId="plotClip"+(++graphCount);for(let i=0;i<=200;i++){let x=xMin+(xMax-xMin)*i/200,y=fitValue(curve,x);path+=(i===0?"M ":" L ")+dx(x)+" "+dy(y)}s+='<clipPath id="'+clipId+'"><rect x="'+L+'" y="'+U+'" width="'+W+'" height="'+H+'"/></clipPath><path d="'+path+'" clip-path="url(#'+clipId+')" fill="none" stroke="#2563eb" stroke-width="3"/>'}
+ if(xs)xs.forEach((x,i)=>{s+='<circle cx="'+dx(x)+'" cy="'+dy(ys[i])+'" r="4.5" stroke="white" stroke-width="1.4" fill="#183153"/>'});
+ for(const m of markers){let [x,y,label]=m,px=dx(x),py=dy(y);s+='<circle cx="'+px+'" cy="'+py+'" r="5" fill="#2563eb" stroke="white" stroke-width="1.5"/>';s+=text(px+(x>xMin+(xMax-xMin)*.8?-8:8),py-12,label,x>xMin+(xMax-xMin)*.8?"end":"start",13,"#1859ad")}
+ return '<div class="figure"><svg viewBox="0 0 480 320" role="img" aria-label="'+esc("Graph of "+yLabel+" against "+xLabel+(markers.length?". Labeled points: "+markers.map(m=>m[2]).join(", "):". Data points and quadratic curve, when shown.")).replace(/"/g,"&quot;")+'">'+s+'</svg></div>'
+}
+function projectileGraph(b,c){const [tv,hv]=vertex(b,c),end=ground(b,c);return graph({xs:[],ys:[],curve:[-16,b,c],xMax:end,yMin:0,yMax:Math.ceil((hv*1.2)/5)*5,markers:[[0,c,"Start: "+c+" ft"],[tv,hv,"("+round(tv,2)+", "+round(hv,2)+")"],[end,0,"Landing: "+round(end,2)+" s"]]})}
+function scatter(d,fit=null){const xmin=Math.min(...d.x),xmax=Math.max(...d.x),ymin=Math.min(...d.y),ymax=Math.max(...d.y),pad=(ymax-ymin||1)*.19;return graph({xs:d.x,ys:d.y,curve:fit,xMin:xmin-(xmax-xmin)*.04,xMax:xmax+(xmax-xmin)*.04,yMin:ymin-pad,yMax:ymax+pad,xLabel:d.xLabel,yLabel:d.yLabel})}
+const regWidget=()=>'<details class="reference"><summary>Optional: built-in QuadReg tool</summary><p class="small">Try Desmos or your graphing calculator first if available. This tool fits a quadratic to the data shown on this page using least squares.</p><button id="runReg" type="button" class="secondary">Run QuadReg</button><div id="regOutput" class="model-result" aria-live="polite"></div></details>';
+function fitOutput(fit,d){const [a,b,c]=fit.map(v=>round(v,d.digits??3));return '<strong>Quadratic regression:</strong>'+eq(model(a,b,c,d.name||"y",mi(d.variable||"x")))+'<p class="small">Coefficients rounded to '+(d.digits??3)+' decimal places.</p>'+scatter(d,fit)}
+const key=s=>'<span class="key">'+esc(s)+'</span>';
+let state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:Math.floor(Math.random()*1000000)};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isInteger(saved.page)&&Number.isInteger(saved.seed)&&saved.done&&saved.attempts&&saved.hints&&saved.drafts)state=saved}catch(e){}
+function build(seed){
+ const ride=sample(-24,128,[0,.5,1,1.5,2]),toy=sample(48,20,[0,.5,1,1.5,2]),exact=sample(32,48,[0,.5,1,1.5,2]);
+ const wind={x:[-4,-2,0,2,4],y:[1.3,.7,0,-.4,-1.1],xLabel:"Wind (m/s)",yLabel:"Change (s)",name:"g",variable:"s",digits:3};
+ const fuel={x:[20,30,40,50,60,70],y:[23.8,27.6,30.4,30.1,28,24.3],xLabel:"Speed (mph)",yLabel:"Economy (mpg)",name:"y",variable:"x",digits:4};
+ const housing={x:[0,1,2,3,4,5],y:[210,199,191,192,197,207],xLabel:"Years since 2020",yLabel:"Price ($1,000s)",name:"p",variable:"t",digits:3};
+ const exit=[[64,5,1],[80,6,2],[48,8,1],[96,4,2]][seed%4], [eb,ec,et]=exit;
+ const windModel=displayedCoeffs(wind),fuelModel=displayedCoeffs(fuel),homeModel=displayedCoeffs(housing),home=fitValue(homeModel,8);
+ return [
+ lesson("Your Mission",'<p>Quadratic functions can model the motion of objects and make predictions from real-world data.</p>'+box('<ol><li>Use projectile motion equations to find height and time.</li><li>Find the maximum height and the realistic domain and range.</li><li>Use quadratic regression to find a curve of best fit.</li><li>Use a model to make and interpret predictions.</li></ol>')+tip("Work on one small calculation at a time. Use your calculator whenever needed.")),
+ lesson("Step 1: Write the Projectile Model",'<p>For an object moving vertically near Earth, neglecting air resistance, use the following model when height is measured in feet and time in seconds.</p>'+box(eq(row(mi("h"),par(T),E,mn(-16),sq(T),plus,mi("v"),T,plus,mi("s")))+'<ul><li>v = initial vertical velocity (ft/s)</li><li>s = initial height (ft)</li><li>t = time since launch (seconds)</li><li>h(t) = height above ground or water (feet)</li></ul>')+'<p>A ball is launched upward at 80 ft/s from a height of 6 ft. Its model is:</p>'+eq(h(80,6))+tip("To find the height at a particular time, substitute that time for t.")),
+ mc("Quick Check 1: Write the Equation","A ball is launched upward at 48 ft/s from a platform 5 ft above the ground. Which function models its height?",eq(row(mi("h"),par(T),E,mn(-16),sq(T),plus,mi("v"),T,plus,mi("s"))),[math(h(5,48)),math(h(48,5)),math(model(16,48,5)),math(h(48,-5))],1,"The velocity is the coefficient of t. The starting height is the constant.","h(t) = −16t² + 48t + 5."),
+ num("Quick Check 2: Height at a Given Time","A ball’s height is modeled by the equation below. Find its height after 3 seconds.",eq(h(64,8))+eq(row(mi("h"),par(mn(3)),E,mn(-16),sq(par(mn(3))),plus,mn(64),par(mn(3)),plus,mn(8))),["Height (ft)"],[56],"Square 3 first, then multiply by −16. Add the remaining terms.","h(3) = −144 + 192 + 8 = 56 ft."),
+ lesson("Step 2: Maximum Height",'<p>The graph of a projectile opens downward, so the vertex represents its maximum height.</p>'+box(eq(h(96,4))+projectileGraph(96,4)+step("Time at vertex",row(T,E,f(row(minus,B),row(mn(2),A)),E,f(mn(-96),row(mn(2),par(mn(-16)))),E,mn(3)))+step("Maximum height",row(mi("h"),par(mn(3)),E,mn(-16),sq(par(mn(3))),plus,mn(96),par(mn(3)),plus,mn(4),E,mn(148))))+answer("Maximum height: 148 ft at 3 seconds.")+tip("The vertex has two coordinates: time first, height second. The question may ask for either one or both.")),
+ num("Quick Check 3: Maximum Height","Find the time at which the ball reaches its maximum height, then find that height.",eq(h(64,10))+eq(row(T,E,f(row(minus,B),row(mn(2),A)))),["Time (s)","Maximum height (ft)"],[2,74],"Use t = −64/[2(−16)]. Then substitute that time into h(t).","The vertex time is 2 s; h(2) = −64 + 128 + 10 = 74 ft."),
+ lesson("Step 3: When Does the Object Land?",'<p>At ground level (or the water surface), height equals zero.</p>'+box(eq(h(24,16))+step("Set height to zero",landingEq(24,16))+step("Solve",row(mn(0),E,mn(-8),par(row(mn(2),T,plus,mn(1))),par(row(T,minus,mn(2)))))+step("Roots",row(T,E,mn(-.5),mo(","),mn(2))))+answer("The object lands after 2 seconds. Reject −0.5 seconds because the problem starts at launch.")+tip("If the object starts on the ground, t = 0 is the launch time; the later positive root is its landing time.")),
+ num("Quick Check 4: Landing Time","A ball is launched from a 12-foot platform. Its height is given below. The quadratic formula is already set up. Find when it hits the ground, to the nearest hundredth of a second.",eq(h(40,12))+eq(qf(40,12)),["Landing time (s)"],[round(ground(40,12),2)],"Calculate both roots. Keep the positive root, then round to two decimal places.","The roots are about "+round((40-Math.sqrt(2368))/32,2)+" and "+round(ground(40,12),2)+". The ball lands after "+round(ground(40,12),2)+" s."),
+ lesson("Step 4: Domain and Range in Context",'<p>For a projectile that travels from launch until landing, only that part of the parabola matters.</p>'+box(eq(h(24,16))+projectileGraph(24,16)+'<p><strong>Domain:</strong> time from launch to landing.</p>'+eq(row(mn(0),mo("≤"),T,mo("≤"),mn(2)))+'<p><strong>Range:</strong> height from the ground to the maximum height.</p>'+eq(row(mn(0),mo("≤"),mi("h"),mo("≤"),mn(25))))+tip("Do not use all real numbers for the domain of a real-world projectile, or negative heights after landing.")),
+ mc("Quick Check 5: Domain and Range","A ball follows the model below until it hits the ground. Its maximum height is 100 ft at t = 1.5 s, and it lands at t = 4 s. Which domain and range are correct?",eq(h(48,64)),[
+ "Domain: 0 ≤ t ≤ 100; range: 0 ≤ h ≤ 4",
+ "Domain: 0 ≤ t ≤ 1.5; range: 0 ≤ h ≤ 100",
+ "Domain: 0 ≤ t ≤ 4; range: 64 ≤ h ≤ 100",
+ "Domain: 0 ≤ t ≤ 4; range: 0 ≤ h ≤ 100"
+ ],3,"Domain is time. Range is height, including the ground where the ball lands.","Domain: 0 ≤ t ≤ 4 seconds. Range: 0 ≤ h ≤ 100 feet."),
+ lesson("Step 5: Reaching a Particular Height",'<p>If a question asks when an object reaches a specific height other than zero, set h(t) equal to that height.</p>'+box(eq(h(48,20))+step("Reach 52 ft",row(mn(52),E,poly(-16,48,20)))+step("Standard form",row(mn(0),E,poly(-16,48,-32)))+step("Factor",row(mn(0),E,mn(-16),par(row(T,minus,mn(1))),par(row(T,minus,mn(2)))))+step("Times",row(T,E,mn(1),mo(","),mn(2))))+answer("The ball is at 52 ft at t = 1 s on the way up and t = 2 s on the way down.")+tip("A height can be reached twice. If a ball is caught on its way down, choose the later time.")),
+ num("Quick Check 6: Target Height","A ball follows the model below and is caught on its way down at a height of 53 ft. The factored equation is given. How long was it in the air?",eq(h(64,5))+eq(row(mn(53),E,poly(-16,64,5)))+eq(row(mn(0),E,mn(-16),par(row(T,minus,mn(1))),par(row(T,minus,mn(3))))),["Time in the air (s)"],[3],"The two times are 1 and 3 seconds. Choose the time on the way down.","The ball reaches 53 ft at 1 s and again at 3 s. On the way down, t = 3 s."),
+ lesson("Step 6: Quadratic Regression",'<p>When data follow a curved pattern, a quadratic regression finds a curve of best fit.</p>'+box('<h3>Using a TI-83/84-style graphing calculator</h3><ol><li>Press '+key("STAT")+' then choose '+key("1: Edit")+' (or press ENTER).</li><li>Enter the independent x-values in L₁ and dependent y-values in L₂.</li><li>Press '+key("STAT")+' and arrow to '+key("CALC")+'. Select '+key("QuadReg")+' (often option 5).</li><li>If prompted, choose Xlist: L₁ and Ylist: L₂; then select Calculate. On older models, run QuadReg L₁,L₂ or use the default lists.</li><li>Read a, b and c in '+math(row(mi("y"),E,A,sq(X),plus,B,X,plus,C))+'.</li><li>Use the fitted equation to make a prediction. You can enter it in Y₁, or store the regression in Y₁ using the calculator’s Store RegEQ field, when available.</li></ol>')+box('<h3>Using Desmos Graphing Calculator</h3><ol><li>Open <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">desmos.com/calculator</a>.</li><li>Click the + (Add Item) button and select Table. Enter the independent values in x₁ and dependent values in y₁.</li><li>In a new expression line, type exactly:</li></ol><div class="equation"><code>y_1 ~ a x_1^2 + b x_1 + c</code></div><p>The tilde (~) means “fit a model,” rather than graphing an equation with known coefficients. Desmos displays a, b, c and the fitted curve.</p><p>Alternatively, use the table’s Add Regression control and choose Quadratic Regression in the model dropdown.</p><h3>Make a prediction</h3><p>In a new expression line type <code>f(x)=ax^2+bx+c</code>. Then type <code>f(2.5)</code> to predict the output at x = 2.5 using the fitted parameters.</p>')+tip("Both tools fit the same least-squares quadratic and should give the same coefficients up to rounding. Use the displayed model if the problem specifies rounded coefficients.")+'<p class="small">Reference: <a href="https://help.desmos.com/hc/en-us/articles/4406972958733-Regressions" target="_blank" rel="noopener">Desmos regression guide</a> · <a href="https://education.ti.com/-/media/6CC4C5AED5004F808892046AD33D4A35#page=208" target="_blank" rel="noopener">TI-84 Plus statistical regression guide</a>.</p>'),
+ lesson("Guided Example: A Quadratic Model from Data",'<p>A ball’s height above the ground is recorded at half-second intervals.</p>'+box(dataTable(exact)+scatter(exact,regress(exact.x,exact.y))+'<p>QuadReg gives a = −16, b = 32 and c = 48.</p>'+eq(fitModel(exact))+'<p>The height after 2.5 seconds is:</p>'+eq(row(mi("h"),par(mn(2.5)),E,mn(-16),sq(par(mn(2.5))),plus,mn(32),par(mn(2.5)),plus,mn(48),E,mn(28))))+answer("28 ft. The model uses time as the independent variable. To find when the ball returns to 48 ft on descent, set h(t) = 48: −16t(t − 2) = 0. It returns to 48 ft at t = 2 s.")),
+ withReg(num("Quick Check 7: Find the Curve of Best Fit","A vertical drop ride records these heights. Use QuadReg to find the coefficients of h(t) = at² + bt + c. Enter the three coefficients (nearest thousandth if needed).",dataTable(ride)+scatter(ride),["a","b","c"],displayedCoeffs(ride),"Enter the times and heights in Desmos and use y_1 ~ ax_1^2 + bx_1 + c, or use QuadReg with L₁ and L₂ on a TI calculator. If needed, open the optional tool.","The model is h(t) = −16t² − 24t + 128."),ride),
+ num("Quick Check 8: Regression Prediction","Using the drop ride model from the last question, when will the ride reach the ground? The quadratic formula has been simplified. Round to the nearest hundredth of a second.",eq(fitModel(ride))+eq(row(mn(0),E,poly(-16,-24,128)))+eq(qf(-24,128)),["Time (s)"],[round(ground(-24,128),2)],"Calculate both roots of h(t) = 0. Keep the positive time.","The positive time is approximately "+round(ground(-24,128),2)+" s."),
+ withReg(num("Quick Check 9: Use a Regression Model to Find Height","A toy ball is tossed upward. Find its height at t = 3 seconds using the curve of best fit from the table. The calculator model is provided.",dataTable(toy)+eq(fitModel(toy)),["Height (ft)"],[ht(48,20,3)],"Substitute 3 for t in the model.","h(3) = −16(9) + 48(3) + 20 = 20 ft."),toy),
+ lesson("Step 7: Regression Beyond Projectile Motion",'<p>Quadratic regression can also be used when data are not perfectly parabolic. The model fits the overall trend.</p>'+box('<p>These sample data show the change in a runner’s finishing time at different wind speeds. A negative wind speed is a headwind.</p>'+dataTable(wind)+scatter(wind,regress(wind.x,wind.y))+'<p>Using coefficients rounded to three decimals:</p>'+eq(fitModel(wind))+'<p>For a wind speed of −6 m/s:</p>'+eq(row(mi("g"),par(mn(-6)),E,mn(windModel[0]),sq(par(mn(-6))),minus,mn(Math.abs(windModel[1])),par(mn(-6)),plus,mn(windModel[2]),mo("≈"),mn(round(fitValue(windModel,-6),2)))))+tip("A positive change means the runner takes longer. Predicting outside the given data is called extrapolation, and it may be less reliable.")),
+ withReg(num("Quick Check 10: Predict from Data","These sample fuel economy data follow a curved trend. A regression model with coefficients rounded to four decimals is shown. Predict the fuel economy at 45 mph, to the nearest tenth.",dataTable(fuel)+eq(fitModel(fuel)),["Predicted fuel economy (mpg)"],[round(fitValue(fuelModel,45),1)],"Substitute x = 45 into the displayed model. Round your final answer to one decimal place.","The model predicts approximately "+round(fitValue(fuelModel,45),1)+" mpg. Because 45 is between the observed speeds, this is interpolation."),fuel),
+ withReg(num("Quick Check 11: Years Since a Starting Year","The table shows sample home prices in thousands of dollars, with t measured in years since 2020. Use the displayed regression model to predict the price in 2028. Enter t and the predicted price in dollars to the nearest dollar.",dataTable(housing)+eq(fitModel(housing)),["Years since 2020 (t)","Predicted price (dollars)"],[8,Math.round(home*1000)],"2028 − 2020 = 8. Evaluate p(8) using the displayed model, then multiply by 1,000 to convert thousands of dollars to dollars.","t = 8 and p(8) = "+round(home,3)+" thousand dollars, or $"+Math.round(home*1000).toLocaleString("en-US")+". This is a model-based estimate beyond the observed dates."),housing),
+ num("Exit Ticket Practice","A ball is launched at an initial vertical velocity of "+eb+" ft/s from "+ec+" feet above the ground. Use the projectile formula to find its height after "+et+" second"+(et===1?"":"s")+".",eq(row(mi("h"),par(T),E,mn(-16),sq(T),plus,mi("v"),T,plus,mi("s"))),["Height (feet)"],[ht(eb,ec,et)],"Substitute v = "+eb+", s = "+ec+" and t = "+et+" into h(t) = −16t² + vt + s.","h("+et+") = −16("+et+")² + "+eb+"("+et+") + "+ec+" = "+ht(eb,ec,et)+" feet."),
+ {title:"Lesson Complete!",complete:true}
+ ];
+}
+let pages=build(state.seed);if(state.page<0||state.page>=pages.length)state.page=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveMessage").textContent="Progress saved automatically in this browser."}catch(e){$("saveMessage").textContent="Progress could not be saved in this browser."}}
+function rawAnswers(p){if(p.options)return [document.querySelector('input[name="answer"]:checked')?.value??""];return p.fields.map((_,i)=>$("answer"+i)?.value??"")}
+function storeDraft(){const p=pages[state.page];if(!p.answers||state.done[state.page])return;state.drafts[state.page]=rawAnswers(p);save()}
+function numberValue(raw){
+ const s=String(raw).trim().replace(/−/g,"-").replace(/\s+/g,""),re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+ if(re.test(s))return Number(s);const parts=s.split("/");
+ if(parts.length===2&&parts.every(x=>re.test(x))&&Number(parts[1])!==0)return Number(parts[0])/Number(parts[1]);return NaN
+}
+function formatNumber(v){if(Number.isInteger(v))return String(v);for(let d=2;d<=60;d++){let n=Math.round(v*d);if(Math.abs(v-n/d)<1e-10)return n+"/"+d}return String(v)}
+function show(){
+ const p=pages[state.page],total=pages.filter(q=>q.answers).length,complete=pages.filter((q,i)=>q.answers&&state.done[i]).length,percent=Math.round((state.page+1)/pages.length*100);
+ $("progressText").textContent="Part "+(state.page+1)+" of "+pages.length+"  •  "+complete+" of "+total+" self-checks complete";
+ $("progressBar").style.width=percent+"%";document.querySelector(".progress").setAttribute("aria-valuenow",percent);
+ let h='<h2 id="pageTitle" tabindex="-1">'+p.title+'</h2>';
+ if(p.content)h+=p.content;
+ if(p.answers){
+ const done=!!state.done[state.page],draft=state.drafts[state.page]||[];
+ h+='<p>'+p.prompt+'</p>'+box(p.body)+(p.regression?regWidget():'')+'<form id="answerForm">';
+ if(p.options){h+='<fieldset class="choices"><legend>Your answer</legend>'+p.options.map((v,i)=>'<label><input type="radio" name="answer" value="'+i+'" '+((done?i===p.answers[0]:String(i)===draft[0])?"checked ":"")+(done?"disabled":"")+'><span class="option">'+v+'</span></label>').join("")+'</fieldset>'}
+ else h+=p.fields.map((field,i)=>'<div class="response"><label for="answer'+i+'">'+esc(field.label)+'</label>'+(field.type==="select"?'<select id="answer'+i+'" '+(done?"disabled":"")+'><option value="">Choose...</option>'+field.options.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("")+'</select>':'<input type="text" autocomplete="off" id="answer'+i+'" placeholder="'+(p.unordered?"Number or fraction":"Enter a number")+'" '+(done?"disabled":"")+'>')+'</div>').join("");
+ h+='<button type="submit" '+(done?"disabled":"")+'>Check Answer</button><button type="button" class="secondary" id="hintButton" '+(done?"disabled":"")+'>Give Me a Hint</button></form><div class="feedback '+(done?"correct":"")+'" id="feedback" role="status">'+(done?"Correct! "+esc(p.why):"Enter your answer and check your work.")+'</div>';
+ }
+ if(p.complete){
+ const first=pages.filter((q,i)=>q.answers&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;
+ h+=box('<h3>Great Work!</h3><p>You completed <strong>'+complete+' of '+total+'</strong> self-checks.</p><p>Correct on the first try without hints: <strong>'+first+' of '+total+'</strong>.</p><h3>Remember</h3><ul><li>Projectile height: substitute a time into h(t).</li><li>Maximum height: find the vertex, then evaluate h(t).</li><li>Landing: solve h(t) = 0. For another height, set h(t) equal to that height.</li><li>Only keep times that make sense in context.</li><li>Use quadratic regression for curved data. Interpret predictions using the correct units and be cautious beyond the data.</li></ul>')+tip('Return to Canvas for your teacher’s next assignment.')+'<button id="restartButton">Start New Practice</button>';
+ }
+ $("lessonContent").innerHTML=h;
+ if(p.answers){const draft=state.drafts[state.page]||[];
+ if(p.fields)p.fields.forEach((field,i)=>$("answer"+i).value=state.done[state.page]?(field.type==="number"?formatNumber(p.answers[i]):p.answers[i]):(draft[i]??""));
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();check()});$("answerForm").addEventListener("input",storeDraft);$("answerForm").addEventListener("change",storeDraft);$("hintButton").addEventListener("click",()=>{state.hints[state.page]=true;feedback(p.hint);save()})}
+ if(p.regression){$("runReg").addEventListener("click",()=>{let fit=regress(p.regression.x,p.regression.y);$("regOutput").innerHTML=fitOutput(fit,p.regression);});}
+ if(p.complete)$("restartButton").addEventListener("click",restart);
+ $("backButton").disabled=state.page===0;$("nextButton").disabled=!!p.answers&&!state.done[state.page];$("nextButton").style.display=p.complete?"none":"inline-block";save();
+}
+function feedback(msg,cls=""){$("feedback").className="feedback "+cls;$("feedback").textContent=msg}
+function check(){
+ const p=pages[state.page];if(state.done[state.page])return;
+ const raw=rawAnswers(p).map(v=>v.trim());if(raw.some(v=>v==="")){feedback("Please answer every part before checking.");return}
+ const vals=raw.map((v,i)=>p.fields?.[i]?.type==="select"?v:numberValue(v));
+ if(vals.some(v=>typeof v==="number"&&!Number.isFinite(v))){feedback("Please enter a number or a fraction, such as 1/2.");return}
+ if(p.unique&&new Set(vals).size!==vals.length){feedback("Use each method exactly once.");return}
+ state.attempts[state.page]=(state.attempts[state.page]||0)+1;
+ const got=p.unordered?[...vals].sort((a,b)=>a-b):vals,expected=p.unordered?[...p.answers].sort((a,b)=>a-b):p.answers;
+ const matched=got.map((v,i)=>typeof v==="string"?v===expected[i]:Math.abs(v-expected[i])<1e-8);
+ if(matched.every(Boolean)){state.done[state.page]=true;show();$("feedback").setAttribute("tabindex","-1");$("feedback").focus()}
+ else{let msg="Not quite. Review the current step and try again.";if(p.fields&&p.fields.length>1)msg=matched.filter(Boolean).length+" of "+matched.length+" parts are correct. Check the values and whether they fit the problem.";feedback(msg,"incorrect");storeDraft()}save()
+}
+function move(d){const p=pages[state.page];if(d>0&&p.answers&&!state.done[state.page])return;const next=state.page+d;if(next<0||next>=pages.length)return;state.page=next;show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function restart(){if(!confirm("Start over? Your saved progress for this lesson will be cleared."))return;state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:state.seed+1};pages=build(state.seed);show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+$("backButton").addEventListener("click",()=>move(-1));$("nextButton").addEventListener("click",()=>move(1));show();
+</script>
+</body>
+</html>
