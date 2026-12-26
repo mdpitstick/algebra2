@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra 2 4.9 - Discriminant and Solving Quadratics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#edf4fc;color:#183153}.lesson{max-width:800px;margin:auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #00000015}
+.header{color:#2563eb;font-weight:bold;font-size:14px;letter-spacing:.04em}h1{color:#1859ad;font-size:26px;margin:12px 0}h2{color:#245fa9;font-size:22px}h3{font-size:17px;color:#183153}p,li{line-height:1.55}
+.progress{background:#dbe7f7;height:12px;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress-bar{background:#2563eb;height:100%;width:0;transition:width .3s}
+.card{background:#f1f6ff;border:1px solid #d7e5f8;padding:18px;border-radius:12px;margin:18px 0}.tip{background:#eaf3ff;border-left:5px solid #2563eb;padding:14px;margin:18px 0;line-height:1.55}
+.equation{display:block;text-align:center;font:24px "Cambria Math","STIX Two Math","Latin Modern Math",serif;line-height:1.5;margin:13px 0;overflow-x:auto;padding:4px 1px}.equation+.equation{margin-top:6px}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.05em}.equation math{font-size:1em}
+input[type=text],select{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;width:100%;max-width:380px;margin:5px 0 13px;color:#183153;background:white}input[type=text]{max-width:220px}label{display:block;font-weight:bold}.response{margin:5px 0}
+button{background:#2563eb;color:white;border:none;border-radius:8px;padding:12px 18px;margin:6px 5px 6px 0;cursor:pointer;font-size:15px;font-weight:bold}button.secondary{background:#e2eaf5;color:#183153}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5a122;outline-offset:3px}
+.feedback{background:#f1f5f9;padding:14px;border-radius:8px;margin-top:15px;min-height:48px;line-height:1.55}.correct{background:#e4f7eb;border-left:5px solid #198754}.incorrect{background:#fff1e6;border-left:5px solid #d97706}
+.navigation{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px;color:#53657e}
+.choices{border:0;padding:0;margin:0}.choices legend{font-weight:bold;margin:0 0 7px}.choices label{display:flex;align-items:center;gap:10px;font-weight:normal;padding:12px;border:1px solid #d7e5f8;border-radius:8px;margin:6px 0;cursor:pointer;min-height:49px}.choices input{flex:none;accent-color:#2563eb}.choices label:has(input:checked){background:#eaf3ff;border-color:#2563eb}.choices math{font-size:1.16em}.choices .option{min-width:0;overflow-x:auto;padding:2px 0}
+.reference{border:1px solid #d7e5f8;border-radius:10px;background:#f8fbff;margin:16px 0;padding:10px 14px}.reference summary{cursor:pointer;color:#1859ad;font-weight:bold}.reference p{margin-bottom:0}.coefficients{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid #d7e5f8;vertical-align:top}th{background:#eaf3ff;color:#1859ad}td:first-child{font-weight:bold}.tablewrap{overflow-x:auto;border:1px solid #d7e5f8;border-radius:8px}.formula-focus{color:#1859ad;font-weight:bold}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match-card{padding:9px;background:white;border:1px solid #d7e5f8;border-radius:10px}.match-card strong{color:#1859ad}.match-card .equation{font-size:20px;margin:5px 0}.match-card .small{margin:0;text-align:center}.figure{background:#fff;border-radius:10px;padding:12px}.figure svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}
+@media(max-width:500px){body{padding:8px}.lesson{padding:16px}h1{font-size:24px}.card{padding:12px}.equation{font-size:21px}.choices math{font-size:1.04em}.match-grid{grid-template-columns:1fr}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<main class="lesson">
+<div class="header">ALGEBRA 2 4.9 | INTERACTIVE LESSON</div>
+<h1>The Discriminant &amp; Solving Quadratic Equations</h1>
+<p><strong>Predict the solutions. Choose the most efficient method.</strong></p>
+<div id="progressText"></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+<div id="lessonContent"></div>
+<div class="navigation"><button id="backButton" class="secondary">Back</button><button id="nextButton">Continue</button></div>
+<p class="small" id="saveMessage">Progress saves automatically in this browser.</p>
+</main>
+<script>
+"use strict";
+const KEY="Algebra2_4_9_DiscriminantMethods_v1";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const box=s=>'<div class="card">'+s+'</div>',tip=s=>'<div class="tip">'+s+'</div>';
+const row=(...s)=>'<mrow>'+s.join("")+'</mrow>';
+const mo=s=>'<mo>'+esc(s)+'</mo>',mi=s=>'<mi>'+esc(s)+'</mi>',mn=v=>Number(v)<0?row(mo("−"),'<mn>'+Math.abs(Number(v))+'</mn>'):'<mn>'+esc(v)+'</mn>';
+const f=(n,d)=>'<mfrac>'+n+d+'</mfrac>',root=x=>'<msqrt>'+x+'</msqrt>',sq=x=>'<msup>'+x+mn(2)+'</msup>',par=s=>row(mo("("),s,mo(")"));
+const math=(s,display=false)=>'<math xmlns="http://www.w3.org/1998/Math/MathML"'+(display?' display="block"':'')+'>'+s+'</math>';
+const eq=s=>'<div class="equation">'+math(s,true)+'</div>';
+const X=mi("x"),I=mi("i"),A=mi("a"),B=mi("b"),C=mi("c"),D=mi("d"),PM=mo("±"),E=mo("="),plus=mo("+"),minus=mo("−");
+function poly(a,b,c){let h="";for(const [v,t] of [[a,sq(X)],[b,X],[c,""]]){if(v===0)continue;let mag=Math.abs(v);if(v<0)h+=minus;else if(h)h+=plus;h+=(mag===1&&t?"":mn(mag))+t}return row(h||mn(0))}
+const equation=(a,b,c,rhs=mn(0))=>row(poly(a,b,c),E,rhs);
+const discr=row(sq(B),minus,mn(4),A,C);
+const formula=row(X,E,f(row(minus,B,PM,root('<mstyle mathcolor="#2563eb">'+discr+'</mstyle>')),row(mn(2),A)));
+const dSub=(a,b,c)=>row(D,E,sq(par(mn(b))),minus,mn(4),par(mn(a)),par(mn(c)));
+const dVal=(a,b,c)=>b*b-4*a*c;
+const classify=d=>d<0?"complex":d===0?"one":Number.isInteger(Math.sqrt(d))?"rational":"irrational";
+const desc={rational:"2 distinct rational roots",irrational:"2 distinct irrational roots",one:"1 distinct rational root (repeated)",complex:"2 nonreal complex roots (0 real roots)"};
+const classOptions=Object.entries(desc).map(([value,label])=>({value,label}));
+const table=()=>'<div class="tablewrap"><table><thead><tr><th>Value of d</th><th>Distinct roots</th><th>Type</th></tr></thead><tbody><tr><td>d &gt; 0<br><span class="small">Perfect square</span></td><td>2</td><td>Rational</td></tr><tr><td>d &gt; 0<br><span class="small">Not a perfect square</span></td><td>2</td><td>Irrational</td></tr><tr><td>d = 0</td><td>1</td><td>Rational (repeated)</td></tr><tr><td>d &lt; 0</td><td>2</td><td>Nonreal complex<br><span class="small">No real roots</span></td></tr></tbody></table></div>';
+const ref=()=>'<details class="reference"><summary>Discriminant reference</summary>'+eq(row(D,E,discr))+table()+'</details>';
+const methodList=["Factoring","Square roots","Completing the square","Quadratic formula"];
+const methodOptions=methodList.map(x=>({value:x,label:x}));
+const numField=label=>({label,type:"number"}),selectField=(label,options)=>({label,type:"select",options});
+const lesson=(title,content)=>({title,content});
+const mc=(title,prompt,body,options,answer,hint,why)=>({title,prompt,body,options,answers:[answer],hint,why});
+const fields=(title,prompt,body,fields,answers,hint,why,unordered=false,unique=false)=>({title,prompt,body,fields,answers,hint,why,unordered,unique});
+const pmFrac=(n,term,d)=>row(X,E,f(row(mn(n),PM,term),mn(d)));
+const pmRoot=n=>row(X,E,PM,root(mn(n)));
+function discQuestion(title,a,b,c,display=null,extra=""){
+ const v=dVal(a,b,c),type=classify(v);let calc=dSub(a,b,c);
+ const body=eq(display||equation(a,b,c))+ (extra?'<p class="small">'+extra+'</p>':'');
+ const sign=v<0?"It is negative.":v===0?"It is zero.":type==="rational"?"It is positive and a perfect square.":"It is positive but not a perfect square.";
+ return fields(title,"Find the discriminant, then choose the number and type of roots. Do not solve for x.",body,[numField("Discriminant (d)"),selectField("Number and type of roots",classOptions)],[v,type],(display?"First put the equation into standard form. ":"")+"Use a = "+a+", b = "+b+", c = "+c+" in b² − 4ac.","d = ("+b+")² − 4("+a+")("+c+") = "+v+". "+sign+" "+desc[type]+".");
+}
+function graph(){
+ // y=x²+x−6; the two intercepts are x=−3 and x=2.
+ const ox=221,oy=123,k=30,px=x=>ox+k*x,py=y=>oy-k*y;
+ let h='<rect width="440" height="340" fill="white"/>';
+ for(let x=-6;x<=6;x++){h+='<line x1="'+px(x)+'" y1="20" x2="'+px(x)+'" y2="315" stroke="#dbe7f7"/>';if(x!==0)h+='<text x="'+px(x)+'" y="'+(oy+17)+'" text-anchor="middle">'+x+'</text>'}
+ for(let y=-6;y<=3;y++){h+='<line x1="41" y1="'+py(y)+'" x2="401" y2="'+py(y)+'" stroke="#dbe7f7"/>';if(y!==0)h+='<text x="'+(ox-8)+'" y="'+(py(y)+4)+'" text-anchor="end">'+y+'</text>'}
+ h+='<line x1="35" y1="'+oy+'" x2="409" y2="'+oy+'" stroke="#183153" stroke-width="1.8"/><line x1="'+ox+'" y1="15" x2="'+ox+'" y2="320" stroke="#183153" stroke-width="1.8"/><text x="414" y="'+(oy-8)+'">x</text><text x="'+(ox+9)+'" y="16">y</text>';
+ let path="";for(let x=-3.7;x<=2.71;x+=.025){let y=x*x+x-6;path+=(path?" L ":"M ")+px(x)+" "+py(y)}
+ h+='<path d="'+path+'" fill="none" stroke="#2563eb" stroke-width="3"/>';
+ return '<div class="figure"><svg viewBox="0 0 440 340" role="img" aria-label="Graph of y = x squared plus x minus 6. The parabola crosses the x-axis at negative 3 and positive 2." font-family="Arial,sans-serif" font-size="12" fill="#183153">'+h+'</svg></div>';
+}
+let state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:Math.floor(Math.random()*1000000)};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isInteger(saved.page)&&Number.isInteger(saved.seed)&&saved.done&&saved.attempts&&saved.hints&&saved.drafts)state=saved}catch(e){}
+function build(seed){
+ const matched=[
+ {letter:"A",a:2,b:-8,c:11,method:"Quadratic formula"},
+ {letter:"B",a:-3,b:0,c:42,method:"Square roots"},
+ {letter:"C",a:2,b:5,c:-3,method:"Factoring"},
+ {letter:"D",a:1,b:-8,c:6,method:"Completing the square"}
+ ];
+ const matchCards='<div class="match-grid">'+matched.map(v=>'<div class="match-card"><strong>Equation '+v.letter+'</strong>'+eq(equation(v.a,v.b,v.c))+'<p class="small">d = '+dVal(v.a,v.b,v.c)+' · '+desc[classify(dVal(v.a,v.b,v.c))]+'</p></div>').join("")+'</div>';
+ const exitOptions=[[2,-7,3],[1,-6,9],[2,3,6],[3,4,-2]],exit=exitOptions[seed%4];
+ return [
+ lesson("Your Mission",'<p>Last lesson, we used the quadratic formula. Today, you will learn how one part of the formula tells you what kind of solutions to expect — before you solve.</p>'+box(eq(formula)+'<p>The blue expression under the square root has a special name: the <strong>discriminant</strong>.</p><ol><li>Calculate the discriminant.</li><li>Determine the number and type of roots.</li><li>Choose an efficient method for solving.</li></ol>')+tip("You do not need to use the entire quadratic formula to find the discriminant.")),
+ lesson("Step 1: Calculate and Classify",'<p>In standard form '+math(row(A,sq(X),plus,B,X,plus,C,E,mn(0)))+', calculate:</p>'+box(eq(row(D,E,discr))+'<p>Example: '+math(equation(2,6,-5))+'</p>'+eq(dSub(2,6,-5))+eq(row(D,E,mn(36),plus,mn(40),E,mn(76)))+'<p>76 is positive but is not a perfect square. The equation has <strong>two irrational roots</strong>.</p>')+table()+'<p>A perfect square gives a whole-number square root; a positive non-perfect square leaves a radical. Zero makes the two signs give the same answer; a negative value puts i in the solutions.</p><p class="small">This classification assumes integer coefficients, as in our examples. A repeated root is counted once. Nonreal complex roots are sometimes called imaginary roots in our notes.</p>'+tip("First check the sign. If d is positive, decide whether it is a perfect square.")),
+ discQuestion("Quick Check 1: Calculate and Classify",2,-3,-4),
+ discQuestion("Quick Check 2: Negative Leading Coefficient",-1,10,-25),
+ discQuestion("Quick Check 3: Standard Form First",-3,-5,12,row(poly(-3,0,12),E,poly(0,5,0)),"Move the x term to the left before identifying a, b and c."),
+ discQuestion("Quick Check 4: Missing x Term",4,0,9,null,"Remember that a missing x term means b = 0."),
+ lesson("Step 2: Choose the Best Method",'<p>Many quadratics can be solved in more than one way. Pick the method that keeps the work simple.</p><div class="tablewrap"><table><thead><tr><th>Method</th><th>Can be used</th><th>Best when…</th></tr></thead><tbody><tr><td>Graphing</td><td>Sometimes</td><td>Real x-intercepts are easy to read, especially integers. Otherwise, graphs give estimates.</td></tr><tr><td>Factoring</td><td>Sometimes</td><td>Roots are rational and factors are easy to find.</td></tr><tr><td>Square roots</td><td>Sometimes</td><td>There is no x term, or a squared expression is already isolated.</td></tr><tr><td>Completing the square</td><td>Always</td><td>The leading coefficient is 1 and the x coefficient is even.</td></tr><tr><td>Quadratic formula</td><td>Always</td><td>Other methods are inefficient or difficult.</td></tr></tbody></table></div>'+tip("Always means the method works for any quadratic equation; it may not be the quickest method.")),
+ fields("Quick Check 5: Graphing","Read the two x-intercepts of the graph. These are the solutions of the equation.",eq(equation(1,1,-6))+graph(),[numField("Solution 1"),numField("Solution 2")],[-3,2],"Look for where the curve crosses the horizontal x-axis.","The intercepts are x = −3 and x = 2. Graphing is quick when the intercepts are easy to read.",true),
+ fields("Quick Check 6: Match the Best Methods","Use each of the four algebraic methods exactly once. The discriminant and root types are already given so you can focus on choosing the method.",matchCards,matched.map(v=>selectField("Equation "+v.letter,methodOptions)),matched.map(v=>v.method),"Begin with the equation that has no x term. Next look for rational roots, then a monic equation with an even x coefficient.","A: Quadratic formula. B: Square roots. C: Factoring. D: Completing the square. Each choice keeps the algebra reasonably short.",false,true),
+ fields("Quick Check 7: Factoring (Equation C)","The equation has already been factored. Use the Zero Product Property to find both roots.",eq(equation(2,5,-3))+eq(row(par(row(mn(2),X,minus,mn(1))),par(row(X,plus,mn(3))),E,mn(0))),[numField("Solution 1"),numField("Solution 2")],[0.5,-3],"Set 2x − 1 = 0 and x + 3 = 0 separately.","x = 1/2 and x = −3. Rational roots made factoring an efficient choice.",true),
+ mc("Quick Check 8: Square Roots (Equation B)","The squared term has been isolated. Choose the exact solutions.",eq(equation(-3,0,42))+eq(row(sq(X),E,mn(14))),[math(row(X,E,root(mn(14)))),math(pmRoot(14)),math(row(X,E,PM,mn(7))),math(row(X,E,PM,mn(14)))],1,"When taking the square root of both sides, remember both the positive and negative values.","x = ±√14. No x term means square roots are quick."),
+ mc("Quick Check 9: Completing the Square (Equation D)","The square has been completed. Finish the problem by taking square roots and isolating x.",eq(equation(1,-8,6))+eq(equation(1,-8,0,mn(-6)))+eq(row(sq(par(row(X,minus,mn(4)))),E,mn(10))),[
+ math(row(X,E,mn(-4),PM,root(mn(10)))),
+ math(row(X,E,mn(4),PM,mn(10))),
+ math(row(X,E,mn(4),PM,root(mn(10)))),
+ math(row(X,E,PM,root(mn(10))))
+ ],2,"Half of −8 is −4; its square is 16. After taking square roots of (x − 4)² = 10, add 4.","x = 4 ± √10. With a = 1 and an even b, completing the square was convenient."),
+ mc("Quick Check 10: Quadratic Formula (Equation A)","The formula has been substituted and simplified under the radical. Choose the simplified exact solutions.",eq(equation(2,-8,11))+eq(pmFrac(8,root(mn(-24)),4)),[
+ math(pmFrac(4,row(I,root(mn(6))),2)),
+ math(pmFrac(4,root(mn(6)),2)),
+ math(row(X,E,mn(4),PM,I,root(mn(6)))),
+ math(pmFrac(8,row(I,root(mn(6))),4))
+ ],0,"√(−24) = 2i√6. Divide the entire numerator and denominator by 2.","x = (4 ± i√6)/2. The quadratic formula gives the two nonreal complex roots."),
+ discQuestion("Exit Ticket Practice",...exit),
+ {title:"Lesson Complete!",complete:true}
+ ];
+}
+let pages=build(state.seed);if(state.page<0||state.page>=pages.length)state.page=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveMessage").textContent="Progress saved automatically in this browser."}catch(e){$("saveMessage").textContent="Progress could not be saved in this browser."}}
+function rawAnswers(p){if(p.options)return [document.querySelector('input[name="answer"]:checked')?.value??""];return p.fields.map((_,i)=>$("answer"+i)?.value??"")}
+function storeDraft(){const p=pages[state.page];if(!p.answers||state.done[state.page])return;state.drafts[state.page]=rawAnswers(p);save()}
+function numberValue(raw){
+ const s=String(raw).trim().replace(/−/g,"-").replace(/\s+/g,""),re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+ if(re.test(s))return Number(s);const parts=s.split("/");
+ if(parts.length===2&&parts.every(x=>re.test(x))&&Number(parts[1])!==0)return Number(parts[0])/Number(parts[1]);return NaN
+}
+function formatNumber(v){if(Number.isInteger(v))return String(v);for(let d=2;d<=60;d++){let n=Math.round(v*d);if(Math.abs(v-n/d)<1e-10)return n+"/"+d}return String(v)}
+function show(){
+ const p=pages[state.page],total=pages.filter(q=>q.answers).length,complete=pages.filter((q,i)=>q.answers&&state.done[i]).length,percent=Math.round((state.page+1)/pages.length*100);
+ $("progressText").textContent="Part "+(state.page+1)+" of "+pages.length+"  •  "+complete+" of "+total+" self-checks complete";
+ $("progressBar").style.width=percent+"%";document.querySelector(".progress").setAttribute("aria-valuenow",percent);
+ let h='<h2 id="pageTitle" tabindex="-1">'+p.title+'</h2>';
+ if(p.content)h+=p.content;
+ if(p.answers){
+ const done=!!state.done[state.page],draft=state.drafts[state.page]||[];
+ h+='<p>'+p.prompt+'</p>'+box(p.body)+(p.fields?.some(f=>f.label==="Discriminant (d)")?ref():"")+'<form id="answerForm">';
+ if(p.options){h+='<fieldset class="choices"><legend>Your answer</legend>'+p.options.map((v,i)=>'<label><input type="radio" name="answer" value="'+i+'" '+((done?i===p.answers[0]:String(i)===draft[0])?"checked ":"")+(done?"disabled":"")+'><span class="option">'+v+'</span></label>').join("")+'</fieldset>'}
+ else h+=p.fields.map((field,i)=>'<div class="response"><label for="answer'+i+'">'+esc(field.label)+'</label>'+(field.type==="select"?'<select id="answer'+i+'" '+(done?"disabled":"")+'><option value="">Choose...</option>'+field.options.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("")+'</select>':'<input type="text" autocomplete="off" id="answer'+i+'" placeholder="'+(p.unordered?"Number or fraction":"Enter a number")+'" '+(done?"disabled":"")+'>')+'</div>').join("");
+ h+='<button type="submit" '+(done?"disabled":"")+'>Check Answer</button><button type="button" class="secondary" id="hintButton" '+(done?"disabled":"")+'>Give Me a Hint</button></form><div class="feedback '+(done?"correct":"")+'" id="feedback" role="status">'+(done?"Correct! "+esc(p.why):"Enter your answer and check your work.")+'</div>';
+ }
+ if(p.complete){
+ const first=pages.filter((q,i)=>q.answers&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;
+ h+=box('<h3>Great Work!</h3><p>You completed <strong>'+complete+' of '+total+'</strong> self-checks.</p><p>Correct on the first try without hints: <strong>'+first+' of '+total+'</strong>.</p><h3>Remember</h3>'+eq(row(D,E,discr))+table()+'<p>Choose the method that makes the equation easiest to solve.</p>')+tip('Return to Canvas for your teacher’s next assignment.')+'<button id="restartButton">Start New Practice</button>';
+ }
+ $("lessonContent").innerHTML=h;
+ if(p.answers){const draft=state.drafts[state.page]||[];
+ if(p.fields)p.fields.forEach((field,i)=>$("answer"+i).value=state.done[state.page]?(field.type==="number"?formatNumber(p.answers[i]):p.answers[i]):(draft[i]??""));
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();check()});$("answerForm").addEventListener("input",storeDraft);$("answerForm").addEventListener("change",storeDraft);$("hintButton").addEventListener("click",()=>{state.hints[state.page]=true;feedback(p.hint);save()})}
+ if(p.complete)$("restartButton").addEventListener("click",restart);
+ $("backButton").disabled=state.page===0;$("nextButton").disabled=!!p.answers&&!state.done[state.page];$("nextButton").style.display=p.complete?"none":"inline-block";save();
+}
+function feedback(msg,cls=""){$("feedback").className="feedback "+cls;$("feedback").textContent=msg}
+function check(){
+ const p=pages[state.page];if(state.done[state.page])return;
+ const raw=rawAnswers(p).map(v=>v.trim());if(raw.some(v=>v==="")){feedback("Please answer every part before checking.");return}
+ const vals=raw.map((v,i)=>p.fields?.[i]?.type==="select"?v:numberValue(v));
+ if(vals.some(v=>typeof v==="number"&&!Number.isFinite(v))){feedback("Please enter a number or a fraction, such as 1/2.");return}
+ if(p.unique&&new Set(vals).size!==vals.length){feedback("Use each method exactly once.");return}
+ state.attempts[state.page]=(state.attempts[state.page]||0)+1;
+ const got=p.unordered?[...vals].sort((a,b)=>a-b):vals,expected=p.unordered?[...p.answers].sort((a,b)=>a-b):p.answers;
+ const matched=got.map((v,i)=>typeof v==="string"?v===expected[i]:Math.abs(v-expected[i])<1e-8);
+ if(matched.every(Boolean)){state.done[state.page]=true;show();$("feedback").setAttribute("tabindex","-1");$("feedback").focus()}
+ else{let msg="Not quite. Review the current step and try again.";if(p.fields?.[0]?.label==="Discriminant (d)")msg=matched[0]?"Your value of d is correct. Recheck the number and type of roots.":matched[1]?"Your root classification is correct, but recheck the value of d.":"Recheck b² − 4ac, then classify the result.";else if(p.unique)msg=matched.filter(Boolean).length+" of 4 methods are correct. Review which equation has each useful feature.";feedback(msg,"incorrect");storeDraft()}save()
+}
+function move(d){const p=pages[state.page];if(d>0&&p.answers&&!state.done[state.page])return;const next=state.page+d;if(next<0||next>=pages.length)return;state.page=next;show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function restart(){if(!confirm("Start over? Your saved progress for this lesson will be cleared."))return;state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:state.seed+1};pages=build(state.seed);show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+$("backButton").addEventListener("click",()=>move(-1));$("nextButton").addEventListener("click",()=>move(1));show();
+</script>
+</body>
+</html>

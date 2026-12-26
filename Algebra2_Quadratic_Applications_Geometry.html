@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra 2 4.10 - Quadratic Applications</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#edf4fc;color:#183153}.lesson{max-width:800px;margin:auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #00000015}
+.header{color:#2563eb;font-weight:bold;font-size:14px;letter-spacing:.04em}h1{color:#1859ad;font-size:26px;margin:12px 0}h2{color:#245fa9;font-size:22px}h3{font-size:17px;color:#183153}p,li{line-height:1.55}
+.progress{background:#dbe7f7;height:12px;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress-bar{background:#2563eb;height:100%;width:0;transition:width .3s}
+.card{background:#f1f6ff;border:1px solid #d7e5f8;padding:18px;border-radius:12px;margin:18px 0}.tip{background:#eaf3ff;border-left:5px solid #2563eb;padding:14px;margin:18px 0;line-height:1.55}
+.equation{display:block;text-align:center;font:24px "Cambria Math","STIX Two Math","Latin Modern Math",serif;line-height:1.5;margin:13px 0;overflow-x:auto;padding:4px 1px}.equation+.equation{margin-top:6px}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.05em}.equation math{font-size:1em}
+input[type=text],select{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;width:100%;max-width:380px;margin:5px 0 13px;color:#183153;background:white}input[type=text]{max-width:220px}label{display:block;font-weight:bold}.response{margin:5px 0}
+button{background:#2563eb;color:white;border:none;border-radius:8px;padding:12px 18px;margin:6px 5px 6px 0;cursor:pointer;font-size:15px;font-weight:bold}button.secondary{background:#e2eaf5;color:#183153}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5a122;outline-offset:3px}
+.feedback{background:#f1f5f9;padding:14px;border-radius:8px;margin-top:15px;min-height:48px;line-height:1.55}.correct{background:#e4f7eb;border-left:5px solid #198754}.incorrect{background:#fff1e6;border-left:5px solid #d97706}
+.navigation{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px;color:#53657e}
+.choices{border:0;padding:0;margin:0}.choices legend{font-weight:bold;margin:0 0 7px}.choices label{display:flex;align-items:center;gap:10px;font-weight:normal;padding:12px;border:1px solid #d7e5f8;border-radius:8px;margin:6px 0;cursor:pointer;min-height:49px}.choices input{flex:none;accent-color:#2563eb}.choices label:has(input:checked){background:#eaf3ff;border-color:#2563eb}.choices math{font-size:1.16em}.choices .option{min-width:0;overflow-x:auto;padding:2px 0}
+.reference{border:1px solid #d7e5f8;border-radius:10px;background:#f8fbff;margin:16px 0;padding:10px 14px}.reference summary{cursor:pointer;color:#1859ad;font-weight:bold}.reference p{margin-bottom:0}.coefficients{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid #d7e5f8;vertical-align:top}th{background:#eaf3ff;color:#1859ad}td:first-child{font-weight:bold}.tablewrap{overflow-x:auto;border:1px solid #d7e5f8;border-radius:8px}.formula-focus{color:#1859ad;font-weight:bold}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match-card{padding:9px;background:white;border:1px solid #d7e5f8;border-radius:10px}.match-card strong{color:#1859ad}.match-card .equation{font-size:20px;margin:5px 0}.match-card .small{margin:0;text-align:center}.figure{background:#fff;border-radius:10px;padding:12px}.figure svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}
+@media(max-width:500px){body{padding:8px}.lesson{padding:16px}h1{font-size:24px}.card{padding:12px}.equation{font-size:21px}.choices math{font-size:1.04em}.match-grid{grid-template-columns:1fr}th,td{padding:8px 6px}}
+.figure .note{font-size:12px;color:#53657e;text-align:center;margin:4px 0 0}.figure svg{max-width:410px}.mini-step{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:8px;border-bottom:1px solid #d7e5f8}.mini-step:last-child{border-bottom:0}.mini-step span{font-weight:bold;font-size:13px;color:#53657e}.mini-step .equation{margin:5px 0}.answer-note{background:#e4f7eb;border-radius:9px;padding:10px 14px;margin:12px 0}.answer-note p{margin:4px 0}.variables{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 25px;margin:10px 0}.variables div{font-size:16px}@media(max-width:500px){.mini-step{grid-template-columns:1fr;gap:0}.mini-step span{margin-top:7px}}</style>
+</head>
+<body>
+<main class="lesson">
+<div class="header">ALGEBRA 2 4.10 | INTERACTIVE LESSON</div>
+<h1>Applications of Quadratic Equations</h1>
+<p><strong>Geometry and consecutive integer problems.</strong></p>
+<div id="progressText"></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+<div id="lessonContent"></div>
+<div class="navigation"><button id="backButton" class="secondary">Back</button><button id="nextButton">Continue</button></div>
+<p class="small" id="saveMessage">Progress saves automatically in this browser.</p>
+</main>
+<script>
+"use strict";
+const KEY="Algebra2_4_10_QuadraticApplications_v1";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const box=s=>'<div class="card">'+s+'</div>',tip=s=>'<div class="tip">'+s+'</div>';
+const row=(...s)=>'<mrow>'+s.join("")+'</mrow>';
+const mo=s=>'<mo>'+esc(s)+'</mo>',mi=s=>'<mi>'+esc(s)+'</mi>',mn=v=>Number(v)<0?row(mo("−"),'<mn>'+Math.abs(Number(v))+'</mn>'):'<mn>'+esc(v)+'</mn>';
+const f=(n,d)=>'<mfrac>'+n+d+'</mfrac>',root=x=>'<msqrt>'+x+'</msqrt>',sq=x=>'<msup>'+x+mn(2)+'</msup>',par=s=>row(mo("("),s,mo(")"));
+const math=(s,display=false)=>'<math xmlns="http://www.w3.org/1998/Math/MathML"'+(display?' display="block"':'')+'>'+s+'</math>';
+const eq=s=>'<div class="equation">'+math(s,true)+'</div>';
+const X=mi("x"),E=mo("="),plus=mo("+"),minus=mo("−"),PM=mo("±");
+function poly(a,b,c){let h="";for(const [v,t] of [[a,sq(X)],[b,X],[c,""]]){if(v===0)continue;let mag=Math.abs(v);if(v<0)h+=minus;else if(h)h+=plus;h+=(mag===1&&t?"":mn(mag))+t}return row(h||mn(0))}
+const equation=(a,b,c,rhs=mn(0))=>row(poly(a,b,c),E,rhs);
+const linear=(a,b)=>poly(0,a,b),factor=(a,b)=>par(linear(a,b)),prod=(a,b,c,d)=>row(factor(a,b),factor(c,d));
+const eqProduct=(a,b,c,d,rhs)=>row(prod(a,b,c,d),E,mn(rhs));
+const xeq=v=>row(X,E,mn(v)),sol=(a,b)=>row(X,E,mn(a),mo(","),mn(b));
+const numField=label=>({label,type:"number"});
+const lesson=(title,content)=>({title,content});
+const mc=(title,prompt,body,options,answer,hint,why)=>({title,prompt,body,options,answers:[answer],hint,why});
+const num=(title,prompt,body,labels,answers,hint,why,unordered=false)=>({title,prompt,body,fields:labels.map(numField),answers,hint,why,unordered});
+const step=(label,m)=>'<div class="mini-step"><span>'+label+'</span>'+eq(m)+'</div>';
+const answer=s=>'<div class="answer-note"><p><strong>Answer:</strong> '+s+'</p></div>';
+const vars=(...pairs)=>'<div class="variables">'+pairs.map(([name,expr])=>'<div>'+esc(name)+' = '+math(expr)+'</div>').join("")+'</div>';
+const text=(x,y,v,size=15,fill="#183153",anchor="middle")=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" dominant-baseline="middle" fill="'+fill+'" font-family="Arial,sans-serif">'+esc(v)+'</text>';
+const stroke="#183153",blue="#2563eb";
+const line=(x,y,X,Y,color=stroke,w=2.2,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+const rect=(x,y,w,h,fill="#eaf3ff",color=stroke)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+color+'" stroke-width="2.4"/>';
+function fig(h,desc){return '<div class="figure"><svg viewBox="0 0 420 230" role="img" aria-label="'+esc(desc).replace(/"/g,"&quot;")+'">'+h+'</svg><p class="note">Diagram not necessarily drawn to scale.</p></div>'}
+function rectangle(L,W,area="",unit=""){return fig(rect(83,49,254,126)+text(210,31,L)+text(71,112,W,15,stroke,"end")+(area!==""?text(210,113,"Area = "+area+(unit?" "+unit+"²":""),18,blue):""),"Rectangle: length "+L+", width "+W+(area!==""?", area "+area+" square "+unit:""))}
+function tri({base="2x − 4",height="x",hyp="",area="",unit=""}={}){let h='<polygon points="100,32 100,183 330,183" fill="#eaf3ff" stroke="#183153" stroke-width="2.4" stroke-linejoin="round"/><line x1="100" y1="32" x2="330" y2="183" stroke="#183153" stroke-width="2.4"/><path d="M 100 168 H 115 V 183" fill="none" stroke="#183153" stroke-width="2"/>'+text(88,107,height,15,stroke,"end")+text(215,204,base);if(hyp)h+=text(238,82,hyp,15,stroke);if(area!=="")h+=text(165,151,"A = "+area+(unit?" "+unit+"²":""),16,blue);return fig(h,"Right triangle diagram: base "+base+", height "+height+(hyp?", hypotenuse "+hyp:"")+(area!==""?", area "+area:""))}
+function prism(L,W,H,V){const a=[93,93],b=[270,93],c=[270,181],d=[93,181],e=[153,47],g=[330,47],j=[330,135];let h='<polygon points="93,93 153,47 330,47 270,93" fill="#dbeafe" stroke="#183153" stroke-width="2.4"/><polygon points="270,93 330,47 330,135 270,181" fill="#bfdbfe" stroke="#183153" stroke-width="2.4"/>'+rect(93,93,177,88,"#eff6ff")+text(181,201,L)+text(324,176,W,15,stroke)+text(80,137,H,15,stroke,"end")+text(181,137,"V = "+V,17,blue);return fig(h,"Rectangular prism: length "+L+", width "+W+", height "+H+", volume "+V)}
+function growth(L,W){let h=rect(65,31,290,162,"#dbeafe")+rect(65,65,220,128,"white")+text(210,16,L+" + x")+text(367,111,W+" + x",14,stroke,"start")+text(175,180,L)+text(78,116,W)+text(175,115,"Original",17,blue)+text(319,112,"x",15,blue)+text(176,47,"x",15,blue);return fig(h,"Original rectangle "+L+" by "+W+"; expanded rectangle dimensions "+L+" + x and "+W+" + x")}
+function frame(ol,ow,il,iw,area){let h=rect(97,30,226,169,"#bfdbfe")+rect(129,77,162,76,"#fff")+text(210,15,ol)+text(334,116,ow,15,stroke,"start")+text(210,98,"Inner: "+il,14)+text(210,123,"by "+iw,14)+text(210,174,"Shaded area = "+area,15,blue);return fig(h,"Outer rectangle "+ol+" by "+ow+"; inner rectangle "+il+" by "+iw+"; shaded area "+area)}
+function integerList(...expressions){return '<div class="match-grid" style="grid-template-columns:repeat('+expressions.length+',1fr)">'+expressions.map((v,i)=>'<div class="match-card"><strong>'+(i+1)+'</strong>'+eq(v)+'</div>').join("")+'</div>'}
+let state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:Math.floor(Math.random()*1000000)};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isInteger(saved.page)&&Number.isInteger(saved.seed)&&saved.done&&saved.attempts&&saved.hints&&saved.drafts)state=saved}catch(e){}
+function build(seed){
+ const variants=[[6,4],[7,3],[9,5],[8,6]],v=variants[seed%4],w=v[0],diff=v[1],l=w+diff,area=w*l;
+ return [
+ lesson("Your Mission",'<p>Quadratic equations help us solve problems about dimensions, area, volume and consecutive integers.</p>'+box('<ol><li>Draw a picture or list the unknowns.</li><li>Define x and write expressions for the other quantities.</li><li>Write an equation using the appropriate formula.</li><li>Solve. Reject values that do not fit the situation.</li><li>Answer the original question, including units.</li></ol>')+tip("Most of today’s checks ask for just one step. You will put the steps together on the final question.")),
+ lesson("Step 1: Rectangle Area",'<p>The width of a rectangle is 4 meters less than its length. The area is 96 m². Find its dimensions.</p>'+box(rectangle("x","x − 4",96,"m")+vars(["Length",X],["Width",linear(1,-4)])+step("Set up",row(X,factor(1,-4),E,mn(96)))+step("Standard form",equation(1,-4,-96))+step("Factor",eqProduct(1,-12,1,8,0))+step("Solve",sol(12,-8)))+answer("Length = 12 m, width = 8 m. Reject −8 because a length cannot be negative.")+tip("The variable x is not necessarily the only requested dimension. Substitute into the other expression.")),
+ mc("Quick Check 1: Write the Area Equation","The length of a rectangular garden is 3 feet more than twice its width. Its area is 119 ft². Let x be the width. Which equation represents this situation?",rectangle("2x + 3","x",119,"ft"),[
+ math(row(X,factor(2,3),E,mn(119))),
+ math(row(X,plus,factor(2,3),E,mn(119))),
+ math(row(X,factor(2,-3),E,mn(119))),
+ math(row(mn(2),X,factor(2,3),E,mn(119)))
+ ],0,"Area = length × width. “3 more than twice” means 2x + 3.","x(2x + 3) = 119. The positive solution is x = 7, making the length 17 ft."),
+ num("Quick Check 2: Find the Dimensions","The dimensions of a rectangle are x + 5 and x − 1 inches. Its area is 91 in². The equation has been factored for you.",rectangle("x + 5","x − 1",91,"in")+eq(eqProduct(1,-8,1,12,0))+eq(sol(8,-12)),["Length (inches)","Width (inches)"],[13,7],"Use x = 8; the negative root would make the dimensions negative. Substitute 8 into both expressions.","Length = 8 + 5 = 13 in and width = 8 − 1 = 7 in. 13 × 7 = 91."),
+ lesson("Step 2: Triangle Area",'<p>The base of a triangle is 4 less than twice its height. The area is 80 cm². Find the base.</p>'+box(tri({base:"2x − 4",height:"x",area:80,unit:"cm"})+vars(["Height",X],["Base",linear(2,-4)])+step("Area equation",row(f(mn(1),mn(2)),X,factor(2,-4),E,mn(80)))+step("Simplify",equation(1,-2,-80))+step("Factor",eqProduct(1,-10,1,8,0))+step("Solve",sol(10,-8)))+answer("Height = 10 cm, so the base is 2(10) − 4 = 16 cm.")+tip("The area formula for any triangle is A = ½bh. Do not forget the one-half.")),
+ num("Quick Check 3: Find the Base","A triangle has a base 5 cm less than twice its height and an area of 44 cm². The equation has been factored.",tri({base:"2x − 5",height:"x",area:44,unit:"cm"})+eq(row(f(mn(1),mn(2)),X,factor(2,-5),E,mn(44)))+eq(eqProduct(1,-8,2,11,0)),["Base (cm)"],[11],"The positive solution is x = 8. The base is 2x − 5, not just x.","Base = 2(8) − 5 = 11 cm. Check: ½(8)(11) = 44 cm²."),
+ lesson("Step 3: Right Triangle Dimensions",'<p>The longer leg is 3 feet longer than the shorter leg. The hypotenuse is 6 feet longer than the shorter leg. Find all three sides.</p>'+box(tri({base:"x + 3",height:"x",hyp:"x + 6"})+step("Set up",row(sq(X),plus,sq(factor(1,3)),E,sq(factor(1,6))))+step("Standard form",equation(1,-6,-27))+step("Factor",eqProduct(1,-9,1,3,0))+step("Solve",sol(9,-3)))+answer("The shorter leg is 9 ft, longer leg is 12 ft, and hypotenuse is 15 ft.")+tip("Use the Pythagorean Theorem: leg² + leg² = hypotenuse². Square the entire expression for each side.")),
+ mc("Quick Check 4: Pythagorean Equation","The longer leg of a right triangle is 7 inches longer than its shorter leg. The hypotenuse is 8 inches longer than the shorter leg. Which equation is correct?",tri({base:"x + 7",height:"x",hyp:"x + 8"}),[
+ math(row(X,plus,factor(1,7),E,factor(1,8))),
+ math(row(sq(X),plus,sq(factor(1,8)),E,sq(factor(1,7)))),
+ math(row(sq(X),plus,sq(factor(1,7)),E,sq(factor(1,8)))),
+ math(row(sq(X),plus,sq(X),plus,mn(49),E,sq(factor(1,8))))
+ ],2,"The hypotenuse is the longest side and belongs alone on one side of the equation.","x² + (x + 7)² = (x + 8)². Solving gives the valid sides 5, 12 and 13 inches."),
+ num("Quick Check 5: Volume of a Rectangular Prism","A prism is 4 ft tall. Its length is x + 2 ft and its width is x − 3 ft. Its volume is 200 ft³. Use V = length × width × height and the work shown to find x.",prism("x + 2","x − 3","4 ft","200 ft³")+eq(row(mn(4),prod(1,2,1,-3),E,mn(200)))+eq(eqProduct(1,-8,1,7,0)),["Value of x"],[8],"Volume = length × width × height. Set each factor equal to zero and choose the root for which the dimensions are positive.","x = 8, so the length is 10 ft, width is 5 ft and height is 4 ft. The root −7 is invalid."),
+ lesson("Step 4: Expand a Rectangle",'<p>A 10 ft by 14 ft patio will be expanded by the same amount x in both dimensions so its area doubles.</p>'+box(growth(14,10)+eq(row(factor(1,14),factor(1,10),E,mn(280)))+step("Standard form",equation(1,24,-140))+step("Quadratic formula",row(X,E,f(row(mn(-24),PM,root(mn(1136))),mn(2))))+step("Approximate",row(X,mo("≈"),mn(4.8523),mo(","),mn(-28.8523))))+answer("Increase each dimension by about 4.9 ft (nearest tenth). Reject the negative root because the patio is being expanded.")+tip("Doubling the area means multiplying the original area by 2, not doubling each dimension.")),
+ num("Quick Check 6: Expansion to the Nearest Tenth","An 8 ft by 13 ft garden will be expanded by x feet in both dimensions so its area doubles. The work is shown. Find x to the nearest tenth of a foot.",growth(13,8)+eq(eqProduct(1,13,1,8,208))+eq(equation(1,21,-104))+eq(row(X,E,f(row(mn(-21),PM,root(mn(857))),mn(2)))),["Increase x (ft, nearest tenth)"],[4.1],"Use the positive value (−21 + √857)/2. Round only at the end.","x ≈ 4.1373 ft, so increase each dimension by 4.1 ft to the nearest tenth."),
+ lesson("Step 5: Shaded Area",'<p>The shaded frame has an area of 72 in². Find the dimensions of the outside rectangle.</p>'+box(frame("x + 3","2x + 2","x + 1","x − 1","72 in²")+step("Outer − inner",row(prod(1,3,2,2),minus,prod(1,1,1,-1),E,mn(72)))+step("Standard form",equation(1,8,-65))+step("Factor",eqProduct(1,-5,1,13,0))+step("Solve",sol(5,-13)))+answer("x = 5. Outside dimensions: 8 in by 12 in.")+tip("Subtract the entire inside area. Check that both the inside and outside dimensions are positive.")),
+ mc("Quick Check 7: Shaded Area Equation","The shaded area of this frame is 46 in². Which equation represents the shaded region?",frame("x + 2","2x + 3","x","x + 1","46 in²"),[
+ math(row(prod(1,2,2,3),plus,X,factor(1,1),E,mn(46))),
+ math(row(prod(1,2,2,3),E,mn(46))),
+ math(row(X,factor(1,1),minus,prod(1,2,2,3),E,mn(46))),
+ math(row(prod(1,2,2,3),minus,X,factor(1,1),E,mn(46)))
+ ],3,"Shaded area = area of the outer rectangle − area of the inner rectangle.","(x + 2)(2x + 3) − x(x + 1) = 46. This simplifies to (x − 4)(x + 10) = 0. The outside dimensions are 6 in by 11 in."),
+ lesson("Step 6: Consecutive Integers",'<p>Consecutive integers follow each other in order.</p>'+box('<h3>Consecutive integers</h3>'+integerList(X,linear(1,1),linear(1,2))+'<h3>Consecutive even or odd integers</h3>'+integerList(X,linear(1,2),linear(1,4)))+'<p>For two consecutive positive odd integers, x must be a positive odd integer.</p>'+tip("Ordinary consecutive integers increase by 1. Consecutive odd or even integers increase by 2.")),
+ lesson("Step 7: Translate an Integer Problem",'<p>Find two consecutive positive odd integers such that the square of the smaller integer subtracted from 11 times the larger integer is 40.</p>'+box(integerList(X,linear(1,2))+step("Translate",row(mn(11),factor(1,2),minus,sq(X),E,mn(40)))+step("Standard form",equation(1,-11,18))+step("Factor",eqProduct(1,-9,1,-2,0))+step("Solve",sol(9,2)))+answer("9 and 11. Reject 2 even though it is a positive solution, because the question requires odd integers.")+tip("Check every condition in the wording, not just the equation.")),
+ num("Quick Check 8: Positive Odd Integers","Find two consecutive positive odd integers such that the square of the smaller integer subtracted from 17 times the larger integer is 100. The equation and its roots are shown.",integerList(X,linear(1,2))+eq(row(mn(17),factor(1,2),minus,sq(X),E,mn(100)))+eq(eqProduct(1,-11,1,-6,0))+eq(sol(11,6)),["Smaller odd integer","Larger odd integer"],[11,13],"Both roots are positive, but only one is odd. Add 2 to the valid root.","The integers are 11 and 13. 17(13) − 11² = 221 − 121 = 100."),
+ lesson("Step 8: Three Consecutive Integers",'<p>Find three consecutive positive integers such that the product of the middle and largest integer is 6 times the sum of the smallest and largest.</p>'+box(integerList(X,linear(1,1),linear(1,2))+step("Translate",row(prod(1,1,1,2),E,mn(6),par(row(X,plus,X,plus,mn(2)))))+step("Standard form",equation(1,-9,-10))+step("Factor",eqProduct(1,-10,1,1,0))+step("Solve",sol(10,-1)))+answer("10, 11 and 12. Check: 11 × 12 = 132 and 6(10 + 12) = 132.")),
+ num("Quick Check 9: Three Consecutive Integers","Find three consecutive positive integers such that the product of the middle and largest integer is 5 times the sum of the smallest and largest. The equation has been factored.",integerList(X,linear(1,1),linear(1,2))+eq(row(prod(1,1,1,2),E,mn(5),par(row(X,plus,X,plus,mn(2)))))+eq(eqProduct(1,-8,1,1,0)),["Smallest integer","Middle integer","Largest integer"],[8,9,10],"The roots are 8 and −1. Choose the positive root, then add 1 and 2.","The integers are 8, 9 and 10. 9 × 10 = 90 and 5(8 + 10) = 90."),
+ num("Exit Ticket Practice: Put It All Together","A rectangular flower bed is "+diff+" feet longer than it is wide. Its area is "+area+" ft². Find its length and width. Set up and solve the quadratic equation on paper.",rectangle("x + "+diff,"x",area,"ft"),["Length (feet)","Width (feet)"],[l,w],"Let x be the width. Write x(x + "+diff+") = "+area+". Factor the equation and keep the positive root.","The positive solution is x = "+w+". Length = "+l+" ft and width = "+w+" ft. "+l+" × "+w+" = "+area+" ft²."),
+ {title:"Lesson Complete!",complete:true}
+ ];
+}
+let pages=build(state.seed);if(state.page<0||state.page>=pages.length)state.page=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveMessage").textContent="Progress saved automatically in this browser."}catch(e){$("saveMessage").textContent="Progress could not be saved in this browser."}}
+function rawAnswers(p){if(p.options)return [document.querySelector('input[name="answer"]:checked')?.value??""];return p.fields.map((_,i)=>$("answer"+i)?.value??"")}
+function storeDraft(){const p=pages[state.page];if(!p.answers||state.done[state.page])return;state.drafts[state.page]=rawAnswers(p);save()}
+function numberValue(raw){
+ const s=String(raw).trim().replace(/−/g,"-").replace(/\s+/g,""),re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+ if(re.test(s))return Number(s);const parts=s.split("/");
+ if(parts.length===2&&parts.every(x=>re.test(x))&&Number(parts[1])!==0)return Number(parts[0])/Number(parts[1]);return NaN
+}
+function formatNumber(v){if(Number.isInteger(v))return String(v);for(let d=2;d<=60;d++){let n=Math.round(v*d);if(Math.abs(v-n/d)<1e-10)return n+"/"+d}return String(v)}
+function show(){
+ const p=pages[state.page],total=pages.filter(q=>q.answers).length,complete=pages.filter((q,i)=>q.answers&&state.done[i]).length,percent=Math.round((state.page+1)/pages.length*100);
+ $("progressText").textContent="Part "+(state.page+1)+" of "+pages.length+"  •  "+complete+" of "+total+" self-checks complete";
+ $("progressBar").style.width=percent+"%";document.querySelector(".progress").setAttribute("aria-valuenow",percent);
+ let h='<h2 id="pageTitle" tabindex="-1">'+p.title+'</h2>';
+ if(p.content)h+=p.content;
+ if(p.answers){
+ const done=!!state.done[state.page],draft=state.drafts[state.page]||[];
+ h+='<p>'+p.prompt+'</p>'+box(p.body)+'<form id="answerForm">';
+ if(p.options){h+='<fieldset class="choices"><legend>Your answer</legend>'+p.options.map((v,i)=>'<label><input type="radio" name="answer" value="'+i+'" '+((done?i===p.answers[0]:String(i)===draft[0])?"checked ":"")+(done?"disabled":"")+'><span class="option">'+v+'</span></label>').join("")+'</fieldset>'}
+ else h+=p.fields.map((field,i)=>'<div class="response"><label for="answer'+i+'">'+esc(field.label)+'</label>'+(field.type==="select"?'<select id="answer'+i+'" '+(done?"disabled":"")+'><option value="">Choose...</option>'+field.options.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("")+'</select>':'<input type="text" autocomplete="off" id="answer'+i+'" placeholder="'+(p.unordered?"Number or fraction":"Enter a number")+'" '+(done?"disabled":"")+'>')+'</div>').join("");
+ h+='<button type="submit" '+(done?"disabled":"")+'>Check Answer</button><button type="button" class="secondary" id="hintButton" '+(done?"disabled":"")+'>Give Me a Hint</button></form><div class="feedback '+(done?"correct":"")+'" id="feedback" role="status">'+(done?"Correct! "+esc(p.why):"Enter your answer and check your work.")+'</div>';
+ }
+ if(p.complete){
+ const first=pages.filter((q,i)=>q.answers&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;
+ h+=box('<h3>Great Work!</h3><p>You completed <strong>'+complete+' of '+total+'</strong> self-checks.</p><p>Correct on the first try without hints: <strong>'+first+' of '+total+'</strong>.</p><h3>Remember the problem-solving steps</h3><ol><li>Draw a picture and define x.</li><li>Write an expression for each unknown.</li><li>Use the appropriate formula to write a quadratic equation.</li><li>Solve and reject values that do not fit the situation.</li><li>Answer the original question, including units.</li></ol>')+tip('Return to Canvas for your teacher’s next assignment.')+'<button id="restartButton">Start New Practice</button>';
+ }
+ $("lessonContent").innerHTML=h;
+ if(p.answers){const draft=state.drafts[state.page]||[];
+ if(p.fields)p.fields.forEach((field,i)=>$("answer"+i).value=state.done[state.page]?(field.type==="number"?formatNumber(p.answers[i]):p.answers[i]):(draft[i]??""));
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();check()});$("answerForm").addEventListener("input",storeDraft);$("answerForm").addEventListener("change",storeDraft);$("hintButton").addEventListener("click",()=>{state.hints[state.page]=true;feedback(p.hint);save()})}
+ if(p.complete)$("restartButton").addEventListener("click",restart);
+ $("backButton").disabled=state.page===0;$("nextButton").disabled=!!p.answers&&!state.done[state.page];$("nextButton").style.display=p.complete?"none":"inline-block";save();
+}
+function feedback(msg,cls=""){$("feedback").className="feedback "+cls;$("feedback").textContent=msg}
+function check(){
+ const p=pages[state.page];if(state.done[state.page])return;
+ const raw=rawAnswers(p).map(v=>v.trim());if(raw.some(v=>v==="")){feedback("Please answer every part before checking.");return}
+ const vals=raw.map((v,i)=>p.fields?.[i]?.type==="select"?v:numberValue(v));
+ if(vals.some(v=>typeof v==="number"&&!Number.isFinite(v))){feedback("Please enter a number or a fraction, such as 1/2.");return}
+ if(p.unique&&new Set(vals).size!==vals.length){feedback("Use each method exactly once.");return}
+ state.attempts[state.page]=(state.attempts[state.page]||0)+1;
+ const got=p.unordered?[...vals].sort((a,b)=>a-b):vals,expected=p.unordered?[...p.answers].sort((a,b)=>a-b):p.answers;
+ const matched=got.map((v,i)=>typeof v==="string"?v===expected[i]:Math.abs(v-expected[i])<1e-8);
+ if(matched.every(Boolean)){state.done[state.page]=true;show();$("feedback").setAttribute("tabindex","-1");$("feedback").focus()}
+ else{let msg="Not quite. Review the current step and try again.";if(p.fields&&p.fields.length>1)msg=matched.filter(Boolean).length+" of "+matched.length+" parts are correct. Check the values and whether they fit the problem.";feedback(msg,"incorrect");storeDraft()}save()
+}
+function move(d){const p=pages[state.page];if(d>0&&p.answers&&!state.done[state.page])return;const next=state.page+d;if(next<0||next>=pages.length)return;state.page=next;show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function restart(){if(!confirm("Start over? Your saved progress for this lesson will be cleared."))return;state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:state.seed+1};pages=build(state.seed);show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+$("backButton").addEventListener("click",()=>move(-1));$("nextButton").addEventListener("click",()=>move(1));show();
+</script>
+</body>
+</html>
