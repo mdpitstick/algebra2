@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebra 2 5.1 | Monomials and Polynomials Review</title>
+<style>
+:root{--blue:#2563eb;--navy:#163467;--ink:#172b4d;--muted:#526982;--line:#d9e5f4;--light:#edf4fc;--green:#146b45;--red:#a52d36}
+*{box-sizing:border-box}body{margin:0;background:var(--light);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:860px;margin:auto;padding:28px 18px 45px}header{margin:0 0 22px}header p{margin:0;color:var(--blue);font-size:.83rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.16;margin:5px 0 8px;color:var(--navy)}h2{font-size:1.45rem;line-height:1.3;margin:0 0 13px}h3{font-size:1.03rem;margin:0 0 8px}p{margin:8px 0 14px}small{color:var(--muted)}
+.track{height:9px;background:#d7e4f5;border-radius:10px;overflow:hidden;margin:9px 0 20px}.fill{height:100%;background:var(--blue);transition:width .25s}.progressline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.88rem;font-weight:650}
+.card{background:white;border:1px solid var(--line);padding:clamp(19px,4vw,35px);border-radius:18px;box-shadow:0 6px 24px #1d4b8610}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.76rem;font-weight:800;border-radius:6px;padding:4px 10px;background:#e7efff;color:#154eb6;letter-spacing:.02em}.basic{background:#e5f5ed;color:#176642}.intermediate{background:#fff0c9;color:#80510a}.advanced{background:#f0e7ff;color:#6240a0}
+.objective{font-size:.91rem;color:var(--muted);font-weight:650;margin-bottom:16px}.lessonbox{border:1px solid var(--line);background:#f7faff;border-radius:12px;padding:17px 19px;margin:15px 0}.lessonbox p:last-child{margin-bottom:0}.rule{border-left:5px solid var(--blue);background:#eaf2ff;padding:12px 16px;border-radius:3px 9px 9px 3px;margin:15px 0}.mathline{font-size:1.32rem;text-align:center;padding:9px 4px;margin:7px 0;color:var(--navy);overflow-x:auto}.mathline math{font-size:1.22em}.steps{margin:10px 0 0;padding-left:25px}.steps li{margin:7px 0}.steps strong{color:var(--navy)}.prompt{font-size:1.12rem;margin-bottom:16px}.data{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.97rem}.data th,.data td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}.data th{background:#eff5fd;color:var(--navy)}.data td:last-child{text-align:right}.fields{display:grid;gap:12px;margin:14px 0}.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.field label{font-weight:600;min-width:130px}input{width:155px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}input:focus{outline:3px solid #b8d2ff;border-color:var(--blue)}input[readonly]{background:#eaf7f0;color:var(--green);border-color:#83ba9d}.bad{border-color:var(--red)}.unit{color:var(--muted);font-size:.9rem}
+button{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;transition:background .15s}button:hover{background:#1d4ed8}button:focus-visible{outline:3px solid #85b4ff;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.42}button.secondary{background:#eef4fd;color:#214f95;border:1px solid #d0def0}button.secondary:hover{background:#dceaff}.control{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:22px}.feedback,.hint{border-radius:9px;padding:12px 15px;margin-top:12px}.feedback:empty,.hint:empty{display:none}.feedback.good{background:#e6f7ed;color:var(--green);border:1px solid #a7dbc0}.feedback.error{background:#fff0ef;color:var(--red);border:1px solid #edc0c0}.hint{background:#fff5da;color:#74520c;border:1px solid #f1dda1}.feedback p,.hint p{margin:3px 0}.options{display:grid;gap:8px;margin:12px 0}.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}.option input{width:auto;accent-color:var(--blue)}.objective-list{display:grid;gap:10px;margin:16px 0}.objective-item{padding:13px 15px;background:#f4f8fd;border:1px solid var(--line);border-radius:10px}.objective-item strong{display:block;color:var(--navy)}.objective-item span{font-size:.87rem;color:var(--muted)}.score{font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1.2}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.summary div{padding:15px;background:#f4f8ff;border-radius:10px}.summary small{display:block}.footer{text-align:center;color:var(--muted);font-size:.83rem;margin-top:16px}.choice-note{color:var(--muted);font-size:.9rem}.displayfrac{font-size:1.4rem}.diagram{margin:14px 0;background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:9px 7px 5px}.diagram svg{display:block;width:100%;height:auto;max-height:310px}.diagram figcaption{text-align:center;color:var(--muted);font-size:.75rem;margin:3px}.diagram svg text{font-family:system-ui,sans-serif;font-size:17px;font-weight:650;paint-order:stroke;stroke:#f7faff;stroke-width:4px;stroke-linejoin:round;fill:#163467}.diagram svg .length{fill:#164f9a;font-weight:600;font-size:16px}.diagram svg .shape{fill:#dceaff;fill-opacity:.25;stroke:#274b78;stroke-width:2.3;stroke-linejoin:round}.diagram svg .alt{fill:#e4eaff;stroke:#385a89}.diagram svg .inside{stroke:#2563eb;stroke-width:2.5;fill:none}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5;fill:none}.diagram svg .figlabel{fill:#526982;font-size:15px}.similarity{text-align:center;font-weight:750;font-size:1.25rem;color:var(--navy);margin:6px 0 12px}.field label{min-width:170px} @media(max-width:480px){main{padding:16px 12px}.card{padding:18px}.summary{grid-template-columns:1fr}.field label{min-width:100%}.nav button{padding:10px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.studentline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:.88rem}.studentline strong{color:var(--navy)}.studentline button{padding:7px 12px;font-size:.85rem}.name-form{display:grid;gap:13px;max-width:420px;margin:18px 0}.name-form label{font-weight:650;font-size:.95rem}.name-form input{display:block;width:100%;margin-top:5px}.name-form button{justify-self:start}.storage-status{margin:15px 0 0;font-size:.85rem;color:var(--green)}.storage-warning{color:var(--red)}.student-details{padding:14px 16px;background:#f4f8ff;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-wrap:anywhere}.student-details p{margin:4px 0}.report-table th:nth-child(n+2),.report-table td:nth-child(n+2){text-align:center}.report-table{font-size:.9rem}.report-table td,.report-table th{padding:8px}.report-table td:first-child{min-width:80px}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.resume-card{border:1px solid var(--line);background:#f4f8ff;padding:16px;border-radius:12px;margin:14px 0}.resume-card p:last-child{margin-bottom:0}
+@media print{body{background:white;color:#111}main{max-width:initial;padding:0}header{margin-bottom:8px}.studentline,.progressline,.track,.footer,.report-actions,.nav,.no-print{display:none!important}.card{border:0;padding:0;box-shadow:none}.report-table{font-size:11pt}.summary div,.student-details{border:1px solid #ddd;background:white}.summary,.student-details,.report-table tr{break-inside:avoid}.score{color:#111}h1{font-size:24pt}}
+.diagram svg .mark{stroke:#2457a3;stroke-width:2.7;fill:none;stroke-linecap:round}.diagram svg .parallelLine{stroke:#2457a3;stroke-width:2.4;fill:none}.diagram svg .transversal{stroke:#273b55;stroke-width:2.6;fill:none}.diagram svg{max-height:340px}.diagram svg .length{font-size:18px}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5}
+.diagram svg .extension{stroke:#6c829a;stroke-width:1.6;stroke-dasharray:6 4}.diagram svg .mark{stroke:#173e73;stroke-width:2.1;fill:none}.diagram svg .inside{stroke:#2563eb;stroke-width:2.6;fill:none}.diagram svg .length{font-size:18px}
+.diagram svg .mark{stroke:#2457a3;stroke-width:2;fill:none}.diagram svg .length{font-size:18px}.method,.aa{background:#e5f5ed;color:#176642}.sss{background:#fff0c9;color:#80510a}.sas{background:#f0e7ff;color:#6240a0}.mixed{background:#e6efff;color:#2457a3}.field select{min-width:180px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px;font:inherit;background:white;color:var(--ink)}.field select:focus{outline:3px solid #b8d2ff}.field select:disabled{background:#eaf7f0;color:var(--green);opacity:1}.field select.bad{border-color:var(--red)}
+
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;margin:0 5px;font-family:Georgia,serif}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 5px 3px}.frac>span:last-child{padding:3px 5px 0}.mathline{font-family:Georgia,"Times New Roman",serif;font-size:1.43rem}.mathline sup,.option sup,.prompt sup{font-size:.67em}.mathline .frac{font-size:1.08em}.field .poly-input{width:min(100%,350px);font-family:ui-monospace,monospace}.field select{max-width:100%;min-width:180px}.answer-set{padding:0;margin:0;border:0;min-width:0}.answer-set legend{font-weight:700;margin:0 0 6px}.answer-set .option{margin-bottom:8px;font-size:1.12rem;font-family:Georgia,serif}.answer-set .option:has(input:checked){background:#eaf2ff;border-color:var(--blue)}.bad-field{outline:2px solid #e9b6b6;border-radius:8px}.class-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rules td:last-child{text-align:left;font-family:Georgia,serif}.class-grid .data td:last-child{text-align:left}.class-grid .data{align-self:start}@media(max-width:480px){.class-grid{grid-template-columns:1fr}.mathline{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<main>
+<header><p>Algebra 2 • Lesson 5.1</p><h1>Monomials and Polynomials Review</h1></header>
+<div class="progressline"><span id="progressText"></span><span id="stepText"></span></div>
+<div class="track" role="progressbar" aria-label="Practice completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+<div id="studentLine" class="studentline" hidden></div>
+<section class="card" id="card" aria-label="Interactive lesson"></section>
+<p class="footer" id="saveNote">Your progress is saved in this browser when available.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const objectives={1:"Simplify monomials using exponent rules",2:"Write and classify polynomials in standard form",3:"Add and subtract polynomials",4:"Multiply polynomials and apply products",5:"Divide polynomials by a monomial"};
+const codes={1:"5.1a",2:"5.1b",3:"5.1c",4:"5.1d",5:"5.1e"};
+const line=s=>'<div class="mathline">'+s+'</div>';
+const rule=s=>'<div class="rule">'+s+'</div>';
+const example=(title,html)=>'<div class="lessonbox"><h3>'+title+'</h3>'+html+'</div>';
+const prompt=s=>'<p class="prompt">'+s+'</p>';
+const expr=s=>s.replace(/\^(-?\d+)/g,(_,n)=>'<sup>'+n.replace('-','−')+'</sup>').replace(/-/g,'−');
+const M=s=>line(expr(s));
+const frac=(a,b)=>'<span class="frac"><span>'+expr(a)+'</span><span>'+expr(b)+'</span></span>';
+const F=(a,b)=>line(frac(a,b));
+const P=(answer)=>({label:"Simplified answer",kind:"poly",answer,placeholder:"e.g. 3x^2-5x+1"});
+const select=(label,answer,options)=>({label,kind:"choice",answer,options:options.map((x,i)=>[String(i),x]),correct: String(options.indexOf(answer))});
+const pick=(label,arr,idx)=>({label,kind:"radio",answer:String(idx),options:arr.map((t,i)=>[String(i),t])});
+const degree=(a)=>select("Degree classification",a,["Constant","Linear","Quadratic","Cubic","Quartic","Quintic"]);
+const terms=(a)=>select("Number of terms",a,["Monomial","Binomial","Trinomial","Polynomial (4+ terms)"]);
+const pages=[{type:"intro"}];
+function teach(obj,level,title,html){pages.push({type:"teach",obj,level,title,html});}
+function practice(obj,level,title,html,fields,hint,solution){pages.push({type:"practice",obj,level,title,html,fields,hint,solution});}
+teach(1,"Basic","Exponent rules refresher",
+rule("A monomial is a single term: a number, a variable, or a product of numbers and variables with nonnegative integer exponents.")+
+'<table class="data rules"><thead><tr><th>Rule</th><th>Example</th></tr></thead><tbody>'+
+[["Product: add exponents","x^3 · x^4 = x^7"],["Power: multiply exponents","(x^3)^2 = x^6"],["Quotient: subtract exponents","x^8 / x^3 = x^5"],["Negative exponent: take the reciprocal","x^-3 = 1/x^3"],["Zero exponent: nonzero base","(5x)^0 = 1"]].map(([a,b])=>'<tr><td>'+a+'</td><td>'+expr(b)+'</td></tr>').join('')+'</tbody></table>'+
+example("Combine like terms (addition or subtraction)",M("9a^3 − 4a^3 = 5a^3")+"<p>Keep the exponents the same; combine coefficients only.</p>")+
+'<p class="choice-note">Assume variables in denominators and bases raised to zero or negative exponents are nonzero. Use positive exponents in final answers.</p>');
+practice(1,"Basic","Combine like terms",prompt("Simplify.")+M("−8m^3 + 13m^3"),[P("5m^3")],"Add −8 and 13. Keep the variable and exponent unchanged.",expr("(-8 + 13)m^3 = 5m^3"));
+teach(1,"Intermediate","Put the rules together",
+example("Worked example",M("(-2a^2b)^3 · 5ab^4")+M("= -8a^6b^3 · 5ab^4")+M("= -40a^7b^7"))+
+example("Quotients with negative exponents",F("12r^3s^5","18r^5s^2")+M("= (2/3)r^-2s^3")+line("= "+frac("2s^3","3r^2")))+rule("Apply the exponent outside parentheses to every factor, including the coefficient."));
+practice(1,"Intermediate","Use power and product rules",prompt("Simplify using positive exponents.")+M("(-3a^2b)^2 · 2ab^3"),[P("18a^5b^5")],"Square −3, multiply each exponent inside the parentheses by 2, then multiply the monomials.",expr("9a^4b^2 · 2ab^3 = 18a^5b^5"));
+practice(1,"Intermediate","Simplify a quotient",prompt("Choose the simplified expression with positive exponents.")+F("18x^4y^2","24x^6y"),[pick("Answer",[frac("3x^2y","4"),frac("3y","4x^2"),frac("3y^2","4x^2"),frac("4y","3x^2")],1)],"Reduce 18/24, then subtract the exponents for each variable.",line("= "+expr("(3/4)x^-2y")+" = "+frac("3y","4x^2")));
+practice(1,"Advanced","Apply exponent rules: volume",prompt("A cube has side length "+expr("3m^2")+". The side length is doubled. Write an expression for the new volume.")+rule("Volume of a cube = side length cubed."),[P("216m^6")],"The new side length is 6m². Cube the entire monomial.",expr("(6m^2)^3 = 216m^6"));
+teach(2,"Basic","Standard form and classification",rule("For a polynomial in one variable, write terms in descending order of exponent. Degree = highest exponent. For several variables, the degree of a term is the sum of its exponents; the polynomial degree is the largest term degree.")+
+example("Worked example",M("7 − 2x + 4x^3 = 4x^3 − 2x + 7")+"<p>Degree 3, three terms → <strong>cubic trinomial</strong>.</p>")+"<p>For two-variable expressions, when ordering by the first variable, arrange its powers from highest to lowest (as in your notes). For classification, use total degree.</p>"+
+'<div class="class-grid"><table class="data"><thead><tr><th>Degree</th><th>Name</th></tr></thead><tbody>'+["Constant","Linear","Quadratic","Cubic","Quartic","Quintic"].map((n,i)=>'<tr><td>'+i+'</td><td>'+n+'</td></tr>').join('')+'</tbody></table><table class="data"><thead><tr><th>Terms</th><th>Name</th></tr></thead><tbody>'+["Monomial","Binomial","Trinomial","Polynomial"].map((n,i)=>'<tr><td>'+(i===3?"4+":i+1)+'</td><td>'+n+'</td></tr>').join('')+'</tbody></table></div>');
+practice(2,"Basic","Write and classify",prompt("Write in standard form, then classify.")+M("6 − 3x^2 + 5x^4"),[P("5x^4-3x^2+6"),degree("Quartic"),terms("Trinomial")],"Start with the x⁴ term, then x², then the constant. Count the three terms.",expr("5x^4 − 3x^2 + 6")+" is a quartic trinomial.");
+practice(2,"Basic","Classify a polynomial",prompt("Classify by degree and number of terms.")+M("−7a^2b + 4ab − 9"),[degree("Cubic"),terms("Trinomial")],"The first term has total degree 2 + 1 = 3. Count terms separated by addition/subtraction.","The highest total degree is 3, and there are three terms: cubic trinomial.");
+practice(2,"Basic","Identify an example",prompt("Which expression is a quintic binomial?"),[pick("Answer",[expr("5x^5"),expr("2x^4 − 7"),expr("3x^5 − 2x + 1"),expr("−2x^5 + 8x")],3)],"Quintic means degree 5; binomial means exactly two terms.",expr("−2x^5 + 8x")+" has degree 5 and two terms.");
+teach(3,"Basic","Add and subtract polynomials",rule("Combine like terms and write your answer in standard form. When subtracting a polynomial, distribute the negative to EVERY term in the second parentheses.")+
+example("Subtraction example",M("(4x^3 − 2x + 5) − (x^3 + 3x − 1)")+M("= 4x^3 − 2x + 5 − x^3 − 3x + 1")+M("= 3x^3 − 5x + 6")));
+practice(3,"Basic","Add polynomials",prompt("Simplify in standard form.")+M("(5x^2 − 3x + 8) + (2x^2 + 7x − 6)"),[P("7x^2+4x+2")],"Combine the x² terms, then the x terms, then the constants.",expr("7x^2 + 4x + 2"));
+practice(3,"Intermediate","Watch the order of subtraction",prompt("Subtract "+expr("(3a^2 − 4a + 7)")+" from "+expr("(6a^2 + a − 2)")+". Write in standard form."),[P("3a^2+5a-9")],"The expression after “from” goes first. Change all three signs of the expression being subtracted.",M("(6a^2 + a − 2) − (3a^2 − 4a + 7)")+M("= 3a^2 + 5a − 9"));
+teach(4,"Intermediate","Multiply polynomials",rule("Distribute every term in one factor to every term in the other factor. Combine like terms. Write in standard form.")+
+example("Binomial × trinomial",M("(x − 4)(x^2 + 2x + 3)")+M("= x^3 + 2x^2 + 3x − 4x^2 − 8x − 12")+M("= x^3 − 2x^2 − 5x − 12"))+
+example("Three factors / cubing a binomial","<p>Multiply two factors first, then multiply by the third. Remember: "+expr("(x + 2)^3 = (x + 2)(x + 2)(x + 2)")+", not "+expr("x^3 + 8")+".</p>"));
+practice(4,"Intermediate","Multiply a binomial and trinomial",prompt("Expand and simplify.")+M("(x + 3)(x^2 − 2x + 4)"),[P("x^3+x^2-2x+12")],"Multiply x and 3 separately by all three terms, then combine the results.",M("x^3 − 2x^2 + 4x + 3x^2 − 6x + 12")+M("= x^3 + x^2 − 2x + 12"));
+practice(4,"Advanced","Cube a binomial",prompt("Expand and simplify.")+M("(2x − 1)^3"),[P("8x^3-12x^2+6x-1")],"First square the binomial: 4x² − 4x + 1. Multiply by (2x − 1) again.",M("(4x^2 − 4x + 1)(2x − 1)")+M("= 8x^3 − 12x^2 + 6x − 1"));
+practice(4,"Advanced","Apply multiplication: area",prompt("A trapezoid has height "+expr("(x + 4)")+" and bases "+expr("(3x + 2)")+" and "+expr("(x + 6)")+". Write its area in standard form.")+rule("Use A = ½h(b₁ + b₂)."),[P("2x^2+12x+16")],"Add the bases (4x + 8); take half of that sum, then multiply by x + 4.",M("A = ½(x + 4)(4x + 8)")+M("= (x + 4)(2x + 4)")+M("= 2x^2 + 12x + 16"));
+teach(5,"Basic","Divide a polynomial by a monomial",rule("Divide EACH term in the numerator by the monomial in the denominator. Reduce coefficients, subtract exponents, and rewrite negative exponents as reciprocals.")+
+example("Worked example",F("18x^4 − 12x^3 + 6x","6x^2")+M("= 3x^2 − 2x + 1/x")));
+practice(5,"Basic","Divide each term",prompt("Simplify in standard form.")+F("15n^3 − 20n^2 + 10n","5n"),[P("3n^2-4n+2")],"Divide each coefficient by 5 and subtract 1 from each exponent.",M("3n^2 − 4n + 2"));
+practice(5,"Intermediate","Reduce fractions and rewrite exponents",prompt("Choose the simplified expression with positive exponents.")+F("12a^4 − 9a^2 + 6a","6a^3"),[pick("Answer",[expr("2a − ")+frac("3","2a")+" + "+frac("1","a^2"),expr("2a − ")+frac("3a","2")+" + "+frac("1","a^2"),expr("2a − ")+frac("3","2a")+expr(" + a^2"),expr("2a − ")+frac("3","a")+" + "+frac("1","a^2")],0)],"Divide each term by 6a³. The second and third terms will have negative exponents before rewriting.",line(expr("2a − ")+frac("3","2a")+" + "+frac("1","a^2")));
+practice(5,"Advanced","Apply division: missing height",prompt("A triangle has area "+expr("12x^5 + 18x^2")+" and base "+expr("6x^2")+". Write an expression for its height.")+rule("Use A = ½bh, so h = 2A/b."),[P("4x^3+6")],"Double the area first. Then divide each term by 6x².",F("24x^5 + 36x^2","6x^2")+M("= 4x^3 + 6"));
+pages.push({type:"finish"});
+const total=pages.filter(p=>p.type==="practice").length;
+const key="algebra2-5-1-monomials-polynomials-student-v1";
+let canSave=true;
+const fresh=()=>({page:0,done:{},attempts:{},hints:{},drafts:{},firstName:"",lastName:"",completedAt:null});
+let state=fresh(), home=true;
+const hasName=()=>Boolean(state.firstName&&state.lastName);
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){const s=JSON.parse(raw);if(Number.isInteger(s.page)&&s.page>=0&&s.page<pages.length&&s.done&&s.attempts&&s.hints&&s.drafts&&typeof s.firstName==="string"&&typeof s.lastName==="string"&&s.firstName.trim()&&s.lastName.trim())state=s;}
+}catch(e){canSave=false;}
+function showStorage(){
+ const n=$("saveNote");n.textContent=canSave?"Progress saved in this browser. Use the same device, browser, and lesson link to resume.":"Browser saving is unavailable. Progress is kept only while this page stays open.";
+ n.classList.toggle("storage-warning",!canSave);
+}
+function save(){
+ try{const raw=JSON.stringify(state);localStorage.setItem(key,raw);canSave=localStorage.getItem(key)===raw;}catch(e){canSave=false;}
+ showStorage();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parsePoly(raw){
+ let s=raw.toLowerCase().replace(/−/g,"-").replace(/\s/g,"").replace(/[·×*]/g,"").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,t=>"^"+Array.from(t).map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
+ if(!s||!/^[-+0-9.a-z^/]+$/.test(s))return null;
+ const chunks=s.match(/[+-]?[^+-]+/g); if(!chunks||chunks.join("")!==s)return null;
+ const out=[];
+ for(let t of chunks){
+   const sign=t.startsWith("-")?-1:1;t=t.replace(/^[+-]/,"");
+   const c=t.match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:\/\d+)?/);
+   let coef=1;if(c){const z=c[0].split("/");coef=Number(z[0])/(z[1]?Number(z[1]):1);t=t.slice(c[0].length);}
+   if(!Number.isFinite(coef)||(!c&&!t))return null;
+   const powers={};while(t){const m=t.match(/^([a-z])(?:\^(\d+))?/);if(!m)return null;const k=m[2]===undefined?1:Number(m[2]);if(k<1||k>100||powers[m[1]])return null;powers[m[1]]=k;t=t.slice(m[0].length);}
+   const key=Object.keys(powers).sort().map(v=>v+"^"+powers[v]).join("");
+   out.push({coef:coef*sign,key,degree:Object.values(powers).reduce((a,b)=>a+b,0)});
+ }
+ return out;
+}
+function checkField(f,v){
+ if(f.kind==="choice"||f.kind==="radio")return v===(f.kind==="choice"?f.correct:f.answer)?{ok:true}:{ok:false,msg:"Check the rule and try another answer."};
+ const a=parsePoly(v),b=parsePoly(f.answer);
+ if(!a)return {ok:false,msg:"Use ^ for exponents, such as 3x^2-5x+1. Write a simplified expression."};
+ if(a.length===b.length&&a.every((t,i)=>t.key===b[i].key&&Math.abs(t.coef-b[i].coef)<1e-10))return {ok:true};
+ if(a.length===b.length&&a.every(t=>b.some(u=>u.key===t.key&&Math.abs(u.coef-t.coef)<1e-10))&&new Set(a.map(t=>t.key)).size===a.length)return {ok:false,msg:"Your terms are correct! Write them in standard form (highest power first)."};
+ return {ok:false,msg:"Check your coefficients, signs, and exponents. Combine like terms."};
+}
+function solutionFor(p,i){return p.solution;}
+function fieldHTML(f,j,i){
+ const value=(state.drafts[i]||[])[j]||"", locked=Boolean(state.done[i]);
+ if(f.kind==="radio")return '<fieldset class="answer-set" id="field'+j+'"><legend>'+f.label+'</legend>'+f.options.map(([v,t])=>'<label class="option"><input type="radio" name="answer'+j+'" value="'+v+'" '+(v===value?'checked ':'')+(locked?'disabled':'')+'><span>'+t+'</span></label>').join('')+'</fieldset>';
+ if(f.kind==="choice")return '<div class="field" id="field'+j+'"><label for="answer'+j+'">'+f.label+'</label><select id="answer'+j+'" '+(locked?'disabled':'')+'><option value="">Choose...</option>'+f.options.map(([v,t])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+t+'</option>').join('')+'</select></div>';
+ return '<div class="field" id="field'+j+'"><label for="answer'+j+'">'+f.label+'</label><input class="poly-input" id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" placeholder="'+esc(f.placeholder)+'" value="'+esc(value)+'" '+(locked?'readonly':'')+'></div>';
+}
+function doneCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]).length;}
+function firstCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;}
+const groups=[...new Map(pages.filter(p=>p.type==="practice").map(p=>[p.obj+"-"+p.level,[p.obj,p.level]])).values()];
+function stats(){
+ return groups.map(([obj,level])=>{
+  const inds=pages.map((p,i)=>p.type==="practice"&&p.obj===obj&&p.level===level?i:-1).filter(i=>i>=0);
+  return {obj,level,n:inds.length,done:inds.filter(i=>state.done[i]).length,first:inds.filter(i=>state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length,hints:inds.filter(i=>state.hints[i]).length,attempts:inds.reduce((n,i)=>n+(state.attempts[i]||0),0)};
+ });
+}
+const studentName=()=>state.firstName+" "+state.lastName;
+function completionDate(){
+ return state.completedAt?new Date(state.completedAt).toLocaleString(undefined,{year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}):"Not completed";
+}
+function reportText(){
+ const rows=stats();
+ return ["ALGEBRA 2 5.1 — MONOMIALS AND POLYNOMIALS REVIEW","STUDENT COMPLETION REPORT","Student: "+studentName(),"Completed: "+completionDate(),"Questions completed: "+doneCount()+"/"+total,"Correct on first attempt without hints: "+firstCount()+"/"+total,"","Performance by objective and level",...rows.map(r=>codes[r.obj]+" — "+r.level+": "+r.done+"/"+r.n+" complete; "+r.first+"/"+r.n+" first try without hints; "+r.hints+" question(s) with hints; "+r.attempts+" answer checks"),"","Note: This is a student-generated report from the interactive lesson."].join("\n");
+}
+function downloadReport(){
+ const blob=new Blob([reportText()],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Algebra2_5.1_Completion_"+studentName().replace(/[^a-zA-Z0-9_-]/g,"_")+".txt";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetLesson(){
+ if(!confirm("Start over? This will erase "+studentName()+"'s saved work and results for this lesson on this browser."))return;
+ state=fresh();home=true;save();render();window.scrollTo(0,0);
+}
+function render(){
+ let p=pages[state.page],i=state.page,done=doneCount(),pct=Math.round(done/total*100);
+ $("progressText").textContent=done+" of "+total+" practice questions complete";$("stepText").textContent="Screen "+(i+1)+" of "+pages.length;$("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",pct);
+ const bar=$("studentLine");bar.hidden=home;bar.style.display=home?"none":"flex";
+ bar.innerHTML=home?"":'<span>Student: <strong>'+esc(studentName())+'</strong></span><button type="button" class="secondary" id="pauseBtn">Pause / save progress</button>';
+ if($("pauseBtn"))$("pauseBtn").onclick=()=>{save();home=true;render();window.scrollTo(0,0);};
+ if(home){
+  if(!hasName()){
+   $("card").innerHTML='<h2>Welcome!</h2><p>Enter your name to begin Algebra 2 5.1. Your name and progress stay in this browser; you will submit your completion report to your teacher.</p><form id="nameForm" class="name-form"><label>First name<input id="firstName" autocomplete="given-name" maxlength="80" required placeholder="First name"></label><label>Last name<input id="lastName" autocomplete="family-name" maxlength="80" required placeholder="Last name"></label><button type="submit">Start lesson →</button><p id="nameError" class="feedback error" role="status"></p></form><div class="rule">You can pause at any point and resume using the same browser, device, and lesson link when browser storage is available.</div>';
+   $("nameForm").onsubmit=e=>{e.preventDefault();const first=$("firstName").value.trim(),last=$("lastName").value.trim();if(!first||!last){$("nameError").textContent="Please enter both your first and last name.";return;} state=fresh();state.firstName=first;state.lastName=last;home=false;save();render();window.scrollTo(0,0);};
+  }else{
+   const location=p.obj?'<div class="meta"><span class="tag">'+("Objective "+codes[p.obj])+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><p><strong>'+objectives[p.obj]+'</strong></p><p>'+esc(p.title)+'</p>':p.type==="finish"?'<p><strong>Lesson complete!</strong></p>':'<p><strong>Learning objectives</strong></p>';
+   $("card").innerHTML='<h2>Welcome back, '+esc(state.firstName)+'!</h2><p>Your progress for <strong>'+esc(studentName())+'</strong> is ready.</p><div class="resume-card">'+location+'<p>'+done+' of '+total+' questions completed ('+pct+'%).</p></div><div class="report-actions"><button id="resumeBtn">'+(p.type==="finish"?"View completion report →":"Resume lesson →")+'</button><button class="secondary" id="restart">Start over / different student</button></div><p class="storage-status '+(!canSave?"storage-warning":"")+'">'+(canSave?"Saved in this browser. You may close this page and return later.":"Progress is available for this session only. Do not close the page if you want to keep your work.")+'</p>';
+   $("resumeBtn").onclick=()=>{home=false;render();window.scrollTo(0,0);};
+   $("restart").onclick=resetLesson;
+  }return;
+ }
+ let html="";
+ if(p.type==="intro"){
+ html='<h2>Learning objectives</h2><p>Review each short worked example, then try the new practice problems. Aim for about 15–20 minutes.</p><div class="objective-list">'+[[1,"4 questions"],[2,"3 questions"],[3,"2 questions"],[4,"3 questions"],[5,"3 questions"]].map(([obj,levels])=>'<div class="objective-item"><strong>'+codes[obj]+' · '+objectives[obj]+'</strong><span>'+levels+'</span></div>').join('')+'</div><p>For typed expressions, use ^ for powers (for example, 3x^2-5x+1). Spaces and multiplication signs are optional. For longer fractions, choose an answer from the options. You can use hints and retry.</p><p>You must answer each practice question correctly before moving on.</p><div class="nav"><span></span><button id="next">Start lesson →</button></div>';
+ }else if(p.type==="finish"){
+ if(!state.completedAt){state.completedAt=new Date().toISOString();save();}
+ const rows=stats();
+ html='<h2>Completion report</h2><p class="no-print">Submit a screenshot, downloaded report, or printed PDF to your Canvas assignment.</p><div class="student-details"><p><strong>Student:</strong> '+esc(studentName())+'</p><p><strong>Completed:</strong> '+esc(completionDate())+'</p><p><strong>Status:</strong> Lesson complete</p></div><div class="summary"><div><span class="score">'+done+'/'+total+'</span><small>Practice questions complete</small></div><div><span class="score">'+firstCount()+'/'+total+'</span><small>Correct on first try without a hint</small></div></div><h3>Performance by objective and level</h3><table class="data report-table"><thead><tr><th>Objective / Level</th><th>Complete</th><th>First try*</th><th>Hints†</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+codes[r.obj]+' · '+r.level+'</td><td>'+r.done+'/'+r.n+'</td><td>'+r.first+'/'+r.n+'</td><td>'+r.hints+'</td></tr>').join('')+'</tbody></table><p class="choice-note">* Correct on first attempt, without a hint. † Number of questions on which a hint was used.</p><div class="report-actions"><button id="downloadReport">Download report (.txt)</button><button class="secondary" id="printReport">Print / Save as PDF</button></div><p class="choice-note no-print">If Canvas blocks downloads or printing, take a screenshot of this report instead.</p><div class="nav"><button class="secondary" id="back">← Back</button><button class="secondary" id="restart">Start over</button></div>';
+
+ }else{
+ html='<div class="meta"><span class="tag">'+("Objective "+codes[p.obj])+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><div class="objective">'+objectives[p.obj]+'</div><h2>'+p.title+'</h2>'+p.html;
+ if(p.type==="practice"){
+ const count=pages.slice(0,i+1).filter(q=>q.type==="practice").length;
+ html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>fieldHTML(f,j,i)).join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+solutionFor(p,i):'')+'</div>';
+ }
+ html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next" '+(p.type==="practice"&&!state.done[i]?'disabled':'')+'>'+(i===pages.length-2?'See results →':'Continue →')+'</button></div>';
+ }
+ $("card").innerHTML=html;
+ if($("next"))$("next").onclick=()=>{if(p.type==="practice"&&!state.done[i])return;state.page++;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("back"))$("back").onclick=()=>{state.page--;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("restart"))$("restart").onclick=resetLesson;
+ if($("downloadReport"))$("downloadReport").onclick=downloadReport;
+ if($("printReport"))$("printReport").onclick=()=>window.print();
+ if(p.type==="practice"){
+ const valsNow=()=>p.fields.map((f,j)=>f.kind==="radio"?(document.querySelector('input[name="answer'+j+'"]:checked')?.value||""):$("answer"+j).value);
+ const inputs=Array.from($("answerForm").querySelectorAll("input,select"));
+ inputs.forEach(input=>input.addEventListener("input",()=>{state.drafts[i]=valsNow();input.classList.remove("bad");input.removeAttribute("aria-invalid");save();}));
+ $("hintBtn").onclick=()=>{state.hints[i]=true;save();$("hint").innerHTML="<strong>Hint:</strong> "+p.hint;};
+ $("answerForm").onsubmit=e=>{e.preventDefault();if(state.done[i])return;
+ const vals=valsNow();state.drafts[i]=vals;
+ if(vals.some(v=>!v.trim())){$("feedback").className="feedback error";$("feedback").textContent="Please complete every answer before checking.";save();return;}
+ state.attempts[i]=(state.attempts[i]||0)+1;
+ const checks=p.fields.map((f,j)=>checkField(f,vals[j]));
+ if(checks.every(c=>c.ok)){state.done[i]=true;save();render();$("next").focus();}
+ else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");checks.forEach((c,j)=>{$("field"+j).classList.toggle("bad-field",!c.ok);});$("field"+checks.findIndex(c=>!c.ok)).querySelector("input,select").focus();}
+ };
+ }
+}
+save();render();
+</script>
+</body>
+</html>
