@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Mrs. Pitstick's Geometry Course</title>
+<title>The Math Pit Stop</title>
 
 <style>
 
@@ -113,8 +113,8 @@ footer{
 <body>
 
 <header>
-<h1>📐 Mrs. Pitstick's Geometry Course</h1>
-<p>Interactive Lessons • Practice • Review • Challenge Activities</p>
+<h1>The Math Pit Stop</h1>
+<p>Fuel Your Thinking. Power Your Learning.</p>
 </header>
 
 <div class="container">
@@ -128,212 +128,59 @@ footer{
 
 <div class="unit-grid">
 <details class="unit-card">
-<summary><span class="unit-title">📐 Unit 1A: Foundations of Geometry</span></summary>
-
-<a class="lesson-link" href="unit1.html?lesson=1.0">1.0 Geometry Dictionary</a>
-<a class="lesson-link" href="unit1.html?lesson=1.1">1.1 Points, Lines, and Planes</a>
-<a class="lesson-link" href="unit1.html?lesson=1.2">1.2 Segment Addition Postulate</a>
-<a class="lesson-link" href="unit1.html?lesson=1.3">1.3 Distance and Midpoint Formulas</a>
-<a class="lesson-link" href="unit1.html?lesson=1.4">1.4 Partitioning a Segment</a>
-<a class="lesson-link" href="unit1.html?lesson=1.5">1.5 Angles and Angle Addition</a>
-<a class="lesson-link" href="unit1.html?lesson=1.6">1.6 Angle Relationships</a>
-
-</details>
-<details class="unit-card">
-<summary><span class="unit-title">🧠 Unit 1B: Logic and Proof</span></summary>
-
-<a class="lesson-link" href="unit1.html?lesson=1.7">1.7 Inductive Reasoning and Counterexamples</a>
-<a class="lesson-link" href="unit1.html?lesson=1.8">1.8 Conditional and Biconditional Statements</a>
-<a class="lesson-link" href="unit1.html?lesson=1.9">1.9 Properties of Equality</a>
-<a class="lesson-link" href="unit1.html?lesson=1.10">1.10 Algebraic Proofs</a>
-<a class="lesson-link" href="unit1.html?lesson=1.11">1.11 Segment Proofs</a>
-<a class="lesson-link" href="unit1.html?lesson=1.12">1.12 Angle Proofs</a>
-
-</details>
-<details class="unit-card">
-<summary><span class="unit-title">∥ Unit 2: Parallel and Perpendicular Lines</span></summary>
-
-<a class="coming-soon">
-Angle Relationships
-</a>
-
-<a class="coming-soon">
-Proving Lines Parallel
-</a>
-
-<a class="coming-soon">
-Transversals
-</a>
-
-</details>
-<details class="unit-card">
-<summary><span class="unit-title">📏 Unit 3: Transformations</span></summary>
-
-<a class="coming-soon">
-Translations
-</a>
-
-<a class="coming-soon">
-Reflections
-</a>
-
-<a class="coming-soon">
-Rotations
-</a>
-
-<a class="coming-soon">
-Dilations
-</a>
-
-</details>
-<details class="unit-card">
-<summary><span class="unit-title">🔺 Unit 4: Triangle Congruence</span></summary>
-
-<a class="lesson-link" href="classifyingtriangles.html">
-Classifying Triangles
-</a>
-
-<a class="lesson-link" href="anglesoftriangles.html">
-Angles of Triangles
-</a>
-
-<a class="coming-soon">
-Isosceles and Equilateral Triangles
-</a>
-
-<a class="coming-soon">
-Congruent Triangles
-</a>
-<a class="coming-soon">
-Triangle Congruence (SSS, SAS)
-</a>
-<a class="coming-soon">
-Triangle Congruence (ASA, AAS, HL)
-</a>
-<a class="coming-soon">
-Triangle Congruence (CPCTC, Mixed Review)
-</a>
-
+<summary><span class="unit-title">Unit 1 Equations, Inequalities and Problem Solving</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">🔺 Unit 5: Relationships in Triangles</span></summary>
-
-<a class="coming-soon">
-Content coming soon
-</a>
-
+<summary><span class="unit-title">Unit 2 Linear Functions and Systems of Equations</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">🔷 Unit 6: Quadrilaterals and Other Polygons</span></summary>
-
-<a class="coming-soon">
-Content coming soon
-</a>
-
+<summary><span class="unit-title">Unit 3 Graphs and Functions</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">🔺 Unit 7: Similarity</span></summary>
-
-<a class="coming-soon">
-Content coming soon
-</a>
-
+<summary><span class="unit-title">Unit 4 Quadratic Functions</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">📐 Unit 8: Right Triangles and Trigonometry</span></summary>
-
-<a class="lesson-link" href="Geometry_8.1_Pythagorean_Theorem_and_Converse_Practice.html">8.1 Pythagorean Theorem and Converse</a>
-<a class="lesson-link" href="Geometry_8.2_Special_Right_Triangles_Practice.html">8.2 Special Right Triangles</a>
-<a class="lesson-link" href="Geometry_8.3_Similar_Right_Triangles_and_Geometric_Mean_Practice.html">8.3 Similar Right Triangles and Geometric Mean</a>
-<a class="lesson-link" href="Geometry_8.4_Trigonometry_Ratios_and_Finding_Missing_Sides_Practice.html">8.4 Trigonometry Ratios and Finding Missing Sides</a>
-<a class="lesson-link" href="Geometry_8.5_Trigonometry_Finding_Missing_Angles_and_Review_Practice.html">8.5 Trigonometry Finding Missing Angles and Review</a>
-<a class="lesson-link" href="Geometry_8.6_Angles_of_Elevation_and_Depression_Practice.html">8.6 Angles of Elevation and Depression</a>
-<a class="lesson-link" href="Geometry_8.7_Law_of_Sines_Practice.html">8.7 Law of Sines</a>
-<a class="lesson-link" href="Geometry_8.8_Law_of_Cosines_Practice.html">8.8 Law of Cosines</a>
-<a class="lesson-link" href="Geometry_8.9_Solving_Triangles_and_Applications_Practice.html">8.9 Solving Triangles and Applications</a>
-
+<summary><span class="unit-title">Unit 5 Polynomials and Polynomial Functions</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">⭕ Unit 10: Circles</span></summary>
-
-<a class="coming-soon">
-Parts of a Circle
-</a>
-
-<a class="coming-soon">
-Arcs & Chords
-</a>
-
-<a class="coming-soon">
-Circle Theorems
-</a>
-
+<summary><span class="unit-title">Unit 6 Rational Exponents and Radical Functions</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">📦 Unit 11: Volume and Surface Area</span></summary>
-
-<a class="coming-soon">
-Content coming soon
-</a>
-
+<summary><span class="unit-title">Unit 7 Exponential and Logarithmic Functions</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">🎲 Unit 12: Probability</span></summary>
-
-<a class="coming-soon">
-Content coming soon
-</a>
-
+<summary><span class="unit-title">Unit 8 Rational Functions</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">🎯 ACT/SAT Geometry Review</span></summary>
-
-<a class="coming-soon">
-Practice Set 1
-</a>
-
-<a class="coming-soon">
-Practice Set 2
-</a>
-
-<a class="coming-soon">
-Formula Review
-</a>
-
+<summary><span class="unit-title">Unit 9 Graphing Conic Sections</span></summary>
 </details>
 
 <details class="unit-card">
-<summary><span class="unit-title">🏆 Challenge Problems</span></summary>
-
-<a class="coming-soon">
-Weekly Challenge
-</a>
-
-<a class="coming-soon">
-BTC Tasks
-</a>
-
-<a class="coming-soon">
-Contest Problems
-</a>
-
+<summary><span class="unit-title">Unit 10 Sequences, Series, and the Binomial Theorem</span></summary>
 </details>
 
+<details class="unit-card">
+<summary><span class="unit-title">Unit 11 Counting Methods and Probability Theory</span></summary>
+</details>
+
+<details class="unit-card">
+<summary><span class="unit-title">Unit 12 Trigonometric Functions</span></summary>
+</details>
 </div>
 
 </div>
 
 <footer>
-© Mrs. Pitstick's Geometry Resources
+© The Math Pit Stop
 </footer>
 
 </body>
-</html>Index
+</html>
